@@ -1,0 +1,9 @@
+.venv/
+.tmp/
+__pycache__/
+data/
+*.sqlite*
+.env*
+*.local.json
+node_modules/
+*.zip
