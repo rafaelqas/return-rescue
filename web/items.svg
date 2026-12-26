@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+<symbol id="WH-40" viewBox="0 0 48 48"><g transform="rotate(-22 24 24)">
+<path d="M7 30C1 0 47-3 41 30" stroke="#1f2931" stroke-width="5"/>
+<path d="M6 26C5 2 43 0 42 27" stroke="#666d76" stroke-width="2"/>
+<rect x="3" y="23" width="13" height="18" rx="6" fill="#222731"/><rect x="32" y="23" width="13" height="18" rx="6" fill="#222731"/>
+<rect x="9" y="21" width="9" height="22" rx="4" fill="#414954"/><rect x="29" y="21" width="9" height="22" rx="4" fill="#414954"/>
+<path stroke="#979b9a" d="M12 25v11m21-12v12"/></g></symbol>
+<symbol id="DP-9" viewBox="0 0 48 48"><path stroke="#6c4230" stroke-width="3" d="M17 12Q17-2 29 7l2 7"/><rect x="4" y="19" width="40" height="23" rx="4" fill="#773f26"/>
+<rect x="8" y="7" width="32" height="38" rx="10" fill="#af5832"/><rect x="9" y="7" width="29" height="19" rx="7" fill="#da8144"/><path d="M14 30h20v11H14z" fill="#ca7038"/><path stroke="#582e21" stroke-width="3" d="M16 16v14m15-14v14"/><path stroke="#ffd886" stroke-width="3" d="M16 23v3m15-3v3"/></symbol>
+<symbol id="MG-12" viewBox="0 0 48 48"><path stroke="#b53931" stroke-width="4" d="M32 22c19-7 15 17 0 12"/><path fill="#d84b42" d="M6 14h29v20q0 10-14 10T6 34Z"/><ellipse cx="20.5" cy="14" rx="14.5" ry="4" fill="#ffdbc0"/><ellipse cx="21" cy="15" rx="12" ry="2.8" fill="#753d2e"/><path stroke="white" stroke-width="2" d="M20 22v15m-7-11 14 7m-14 0 14-7"/></symbol>
+<symbol id="IC-3" viewBox="0 0 48 48"><rect x="3" y="9" width="42" height="31" rx="6" fill="#393942"/><path fill="#98949b" d="M3 19V13q0-4 5-4h32q5 0 5 5v5z"/><circle cx="26" cy="26" r="11" fill="#20232f" stroke="#d3d2ce" stroke-width="3"/><circle cx="26" cy="26" r="5" fill="#435467"/><circle cx="10" cy="23" r="2" fill="#ff7256"/><path stroke="white" stroke-width="4" d="M8 14h8"/></symbol>
+<symbol id="MB-2" viewBox="0 0 48 48"><circle cx="24" cy="8" r="7" fill="#d79d49"/><path fill="#ce8727" d="M6 36Q6 10 24 10T42 36"/><path stroke="#ffc374" stroke-width="2" d="M15 32q1-16 7-19m2 0v19m3-19q6 8 6 19"/><rect x="4" y="30" width="40" height="13" rx="4" fill="#eca83f"/><path stroke="#8e511e" stroke-width="5" d="M28 36h9"/></symbol>
+<symbol id="SP-20" viewBox="0 0 48 48"><rect x="10" y="3" width="28" height="42" rx="10" fill="#436878"/><circle cx="24" cy="29" r="10" fill="#143646"/><circle cx="24" cy="29" r="6" fill="#315363"/><circle cx="24" cy="12" r="4" fill="#163843"/></symbol></svg>

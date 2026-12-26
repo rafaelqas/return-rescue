@@ -1,0 +1,168 @@
+const $ = s => document.querySelector(s)
+const icon = name => '<svg aria-hidden="true"><use href="/icons.svg#'+name+'"/></svg>'
+const esc = x => String(x ?? '—').replace(/[&<>"']/g, c=>'&#'+c.charCodeAt(0)+';')
+const date = (x,full=false) => x ? new Date(x+'T00:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',year:full?'numeric':undefined,timeZone:'UTC'}) : 'Pending'
+const money = p => p.currency ? new Intl.NumberFormat('en-US',{style:'currency',currency:p.currency}).format(p.minor/100) : '—'
+const states = {
+ READY:['Ready','circle-check'], MISSING_PROOF:['Missing proof','file-question'],
+ AMBIGUOUS:['Needs review','triangle-alert'], EXPIRED:['Expired','circle-x']
+}
+const kinds = {policy:'Return policy',order:'Order details',receipt:'Receipt',confirmation:'Order confirmation',delivery:'Delivery record'}
+const stateTag = c => `<span class="tag ${c.state}">${states[c.state][0]}</span>`
+const thumb = p => ['WH-40','MG-12','IC-3','SP-20','MB-2','DP-9'].includes(p.sku) ?
+  `<span class="thumb ${p.sku}"><svg><use href="/items.svg#${p.sku}"/></svg></span>` : icon('package')
+const dialog=$('dialog')
+let data, filter='', search='', sort='priority', back='', toastTimer
+const hasProof=()=>data.documents.some(d=>d.name==='proof.txt')
+const findCase=id=>data.cases.find(c=>c.id===id)
+async function api(path,opts) {
+ const response=await fetch(path,opts)
+ if(!response.ok) throw Error('Unable to load the review. Check the server and try again.')
+ return response.json()
+}
+function notify(text) {
+ clearTimeout(toastTimer)
+ $('#toast').textContent=text
+ toastTimer=setTimeout(()=>$('#toast').textContent='',4200)
+}
+function render() {
+ const view=['documents','activity'].includes(location.hash.slice(1))?location.hash.slice(1):'overview'
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('current',a.hash==='#'+view))
+ $('#source').textContent=data.source==='box'?'Box snapshot':'Local demo'
+ const urgent=data.cases.filter(c=>c.urgent)
+ const title={overview:'Return overview',activity:'Activity',documents:'Documents'}[view]
+ let html=`<div class="heading"><div><h1>${title}</h1><span class="date" title="Review date">${icon('calendar-days')}${date(data.day,true)}</span></div>
+ ${data.interactive?`<button class="primary" data-action="import">${icon(hasProof()?'undo-2':'plus')}${hasProof()?'Manage evidence':'Add evidence'}</button>`:
+ '<button class="outline" data-action="refresh">'+icon('refresh-cw')+'Refresh view</button>'}</div>`
+ if(view==='overview'){
+ html+=`<section class="hero"><div class="eyebrow">${icon('clock-3')} Deadline watch</div>
+ <h2>${urgent.length||'No'} return${urgent.length===1?'':'s'} due soon</h2>
+ <p>${urgent.length?'These return windows close within the next 3 days.':'No return windows close in the next 3 days.'}</p>
+ <button data-action="urgent">${urgent.length?'Review deadlines':'View all cases'} ${icon('arrow-right')}</button></section>
+ <div class="stats">${Object.entries(states).map(([key,[label,glyph]])=>`
+ <button class="${key}" data-filter="${key}"><span class="tile">${icon(glyph)}</span><span>${label}<b>${data.cases.filter(c=>c.state===key).length}</b></span></button>`).join('')}</div>
+ <section class="panel" id="cases"><div class="toolbar"><h2>Return cases <small id="count"></small></h2>
+ <div class="controls"><label>${icon('search')}<input type="search" aria-label="Search cases" placeholder="Search cases…" value="${esc(search)}"></label>
+ <button class="outline" data-action="filters">${icon('sliders-horizontal')} Filters</button></div></div>
+ <div id="rows"></div></section>`
+ }else if(view==='documents'){
+ html+=`<section class="panel"><h2>Source documents <small>${data.documents.length}</small></h2>${data.documents.map(docRow).join('')}</section>`
+ }else{
+ html+='<section class="panel"><h2>Processing history</h2>'+data.events.map(eventRow).join('')+'</section>'
+ }
+ $('#main').innerHTML=html
+ if(view==='overview'){
+   list()
+   $('input').oninput=e=>{search=e.target.value; list()}
+ }
+}
+function list(){
+ const filtered=data.cases.filter(c=>
+  (!filter||(filter==='soon'?c.urgent:c.state===filter)) &&
+  Object.values(c.purchase).join(' ').toLowerCase().includes(search.trim().toLowerCase()))
+ if(sort==='deadline')filtered.sort((a,b)=>(a.deadline||'z').localeCompare(b.deadline||'z'))
+ $('.stats').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(filter===b.dataset.filter)))
+ $('#count').textContent=filtered.length
+ $('#rows').innerHTML=(filter||search||sort!=='priority'?`<button class="clear" data-action="clear">${states[filter]?.[0]||(filter==='soon'?'Due soon':'Clear filters')} ${icon('x')}</button>`:'')+
+ `<div class="grid columns"><span>Item</span><span>Merchant</span><span>Value</span><span>Status</span><span>Return by</span><span></span></div>`+
+ (filtered.map(c=>{
+ const p=c.purchase
+ const days=(Date.parse(c.deadline)-Date.parse(data.day))/86400000
+ return `<button class="grid row" data-case="${c.id}">
+ <span class="item">${thumb(p)}<span><strong>${esc(p.product||'Unidentified item')}</strong><em>#${esc(p.order)}</em></span></span>
+ <span class="merchant">${esc(p.merchant)}</span><span class="money">${money(p)}</span>
+ ${stateTag(c)}<span class="due ${c.urgent?'soon':''}">${c.urgent?icon('clock-3'):''}${c.deadline?date(c.deadline):'—'}${c.urgent?'<em>'+(days===0?'Today':days===1?'Tomorrow':days+' days left')+'</em>':''}</span>${icon('chevron-right')}</button>`
+ }).join('')||'<p class="empty">No matching cases. Try clearing the filters.</p>')
+}
+function docRow(d){
+ return `<button class="doc" data-doc="${d.id}">${icon(d.kind==='delivery'?'truck':'file-text')}<span><strong>${esc(d.name)}</strong><em>${kinds[d.kind]} · ${esc(d.fields.merchant)} · v${d.version}</em></span>${icon('chevron-right')}</button>`
+}
+function eventRow(e){
+ const target=e.subject && findCase(e.subject)?'data-case="'+e.subject+'"':e.snapshot?.document?'data-doc="'+e.snapshot.document+'"':''
+ const label=e.snapshot?.purchase?.product||'Document'
+ const msg=e.message.replace(/MISSING_PROOF|AMBIGUOUS|EXPIRED|READY/g,s=>states[s][0])
+ const tag=target?'button':'div'
+ return `<${tag} class="event" ${target}>${icon('history')}<span><strong>${esc(label)}</strong> · ${esc(msg)}<em>${esc(e.recorded.slice(0,19).replace('T',' '))} UTC · Review date ${date(e.day,true)}</em></span></${tag}>`
+}
+function modal(title,body){
+ dialog.innerHTML=`<div class="modalhead"><h2 id="title">${esc(title)}</h2><button data-action="close" aria-label="Close">${icon('x')}</button></div><div class="body">${body}</div>`
+ if(!dialog.open)dialog.showModal()
+ dialog.scrollTop=0
+ dialog.querySelector('button').focus({preventScroll:true})
+}
+function details(id){
+ back=id
+ const c=findCase(id), p=c.purchase
+ modal(p.product||'Return case',`
+ <div class="detail">${thumb(p)}<div><strong>${esc(p.merchant)} · #${esc(p.order)}</strong><em>SKU ${esc(p.sku)} · ${money(p)}</em></div>${stateTag(c)}</div>
+ <div class="dates">${[['Purchased',p.purchased],['Delivered',p.delivered],['Return by',c.deadline]].map(([key,val])=>'<div>'+key+'<strong>'+date(val,true)+'</strong></div>').join('')}</div>
+ <h3>Decision</h3><p>${esc(c.issues.join('. ')||c.rule||'The window starts on delivery. No verified delivery date yet.')}</p>
+ ${c.policy?'<p>Required proof · '+esc(c.policy.required.join(', '))+'</p>':''}
+ ${c.missing.length?'<p><strong>Missing · '+esc(c.missing.join(', '))+'</strong></p>':''}
+ <h3>Next steps</h3><ol>${c.actions.map(x=>'<li>'+esc(x)+'</li>').join('')}</ol>
+ ${data.interactive&&c.missing.includes('delivery')&&!hasProof()?'<button class="primary" data-action="import">Add delivery evidence</button>':''}
+ <h3>Linked evidence</h3>${data.documents.filter(d=>c.evidence.includes(d.id)).map(docRow).join('')}
+ <h3>Decision history</h3>${data.events.filter(e=>e.subject===id).map(e=>eventRow(e)+
+ e.snapshot.evidence.map(n=>`<button class="link" data-doc="${n}">Source #${n}</button>`).join('')).join('')}
+ <p class="muted">An estimate based on available documents. Check with the merchant before returning an item.</p>`)
+}
+async function documentView(id){
+ const d=await api('/api/evidence/'+id)
+ modal(d.name,`${back?'<button class="link" data-case="'+back+'">← Back to case</button>':''}
+ <h3>${kinds[d.kind]} · Source #${id} · Version ${d.version}</h3>
+ <div class="facts">${d.facts.map(f=>`<div><em>Page ${f.page}</em><code>${esc(f.excerpt)}</code></div>`).join('')}</div>
+ <h3>SHA-256</h3><code>${d.hash}</code>`)
+}
+function importer(){
+ modal(hasProof()?'Manage evidence':'Add evidence',`
+ <p>Local demonstration · Fictional documents only</p>
+ <div class="doc">${icon('truck')}<span><strong>proof.txt</strong><em>Hearth Supply · #HS-1042 · Delivered Dec 22, 2026</em></span></div>
+ <p>${hasProof()?'Exclude this delivery record from the next review to replay the demo. Previous decisions stay in the history.':'Add the staged delivery record to the 15 initial documents. The agent will check the order, match the policy and recalculate the deadline.'}</p>
+ <button class="primary" data-action="scan">${hasProof()?'Replay without proof':'Import and reassess'}</button>`)
+}
+function filters(){
+ modal('Filter cases',`<label>Show<select id="status">${[['','All statuses'],['soon','Due soon'],...Object.entries(states).map(([k,v])=>[k,v[0]])].map(([k,v])=>`<option value="${k}" ${filter===k?'selected':''}>${v}</option>`).join('')}</select></label>
+ <label>Order by<select id="sort"><option value="priority">Agent priority</option><option value="deadline" ${sort==='deadline'?'selected':''}>Earliest deadline</option></select></label><button class="primary" data-action="apply">Apply filters</button>`)
+}
+async function load(){
+ data=await api('/api/cases')
+ render()
+}
+async function click(e){
+ const b=e.target.closest('button')
+ if(!b)return
+ const d=b.dataset
+ if(!dialog.open)back=''
+ if(d.case)return details(d.case)
+ if(d.doc)return documentView(d.doc)
+ if(d.filter){filter=filter===d.filter?'':d.filter; list();return}
+ switch(d.action){
+ case 'refresh':await load();notify('Latest saved review loaded');break
+ case 'close':dialog.close();break
+ case 'filters':filters();break
+ case 'apply':filter=$('#status').value;sort=$('#sort').value;dialog.close();list();break
+ case 'clear':filter=search='';sort='priority';render();break
+ case 'urgent':filter=data.cases.some(c=>c.urgent)?'soon':'';search='';render();$('#cases').scrollIntoView({block:'start'});break
+ case 'import':importer();break
+ case 'scan':{
+ b.disabled=true
+ try{
+ const result=await api('/demo/'+(hasProof()?'exclude':'include'),{method:'POST',headers:{'X-Rescue-Demo':'1'}})
+ filter=search=''
+ await load()
+ const changed=data.cases.find(c=>c.purchase.order==='HS-1042')
+ if(changed)details(changed.id)
+ else dialog.close()
+ notify(result.cases_changed+' case(s) reassessed')
+ }finally{b.disabled=false}
+ break}
+ case 'help':modal('Demo guide',`<p>This review uses fictional purchases as of ${date(data.day,true)}.</p><ol>
+ <li>Review deadlines to see returns due within three days.</li><li>Open Ceramic Mug Set and inspect its documents.</li>
+ <li>${data.interactive?'Use Add evidence to import the staged delivery record. Manage evidence lets you replay the demo.':'This is a read-only snapshot. Evidence is imported offline by the operator.'}</li>
+ <li>Check Activity to see why the decision changed.</li></ol>
+ <p>Ready means the required proof is present. Only the store can confirm acceptance. Return Rescue never contacts stores or moves money.</p>`);break
+ }
+}
+document.addEventListener('click',e=>click(e).catch(err=>modal('Review unavailable',esc(err.message))))
+window.addEventListener('hashchange',()=>{filter=search='';sort='priority';dialog.close();if(data)render();window.scrollTo(0,0)})
+load().catch(err=>$('#main').textContent=err.message)
