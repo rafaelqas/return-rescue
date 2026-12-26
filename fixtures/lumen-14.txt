@@ -1,0 +1,8 @@
+Return policy
+Merchant ID: lumen
+Merchant: Lumen Studio
+Valid from: 2026-01-01
+Valid through: 2026-12-31
+Starts: purchase
+Days: 14
+Proof: receipt

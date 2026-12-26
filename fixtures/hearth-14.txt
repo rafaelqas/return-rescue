@@ -1,0 +1,8 @@
+Return policy
+Merchant ID: hearth
+Merchant: Hearth Supply
+Valid from: 2026-01-01
+Valid through: 2026-12-31
+Starts: delivery
+Days: 14
+Proof: receipt, delivery

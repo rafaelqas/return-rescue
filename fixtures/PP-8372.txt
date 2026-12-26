@@ -1,0 +1,8 @@
+Receipt
+Merchant ID: pine
+Merchant: Pine & Peak
+Order: PP-8372
+Product: Alpine Daypack
+SKU: DP-9
+Total: USD 84.00
+Purchased: 2026-12-07

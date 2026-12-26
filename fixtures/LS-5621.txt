@@ -1,0 +1,8 @@
+Receipt
+Merchant ID: lumen
+Merchant: Lumen Studio
+Order: LS-5621
+Product: Instant Camera
+SKU: IC-3
+Total: USD 115.00
+Purchased: 2026-12-18

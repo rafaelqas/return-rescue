@@ -1,0 +1,8 @@
+Receipt
+Merchant ID: north
+Merchant: Northstar Audio
+Order: NA-2048
+Product: Wireless Headphones
+SKU: WH-40
+Total: USD 129.99
+Purchased: 2026-12-14

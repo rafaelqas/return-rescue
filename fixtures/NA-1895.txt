@@ -1,0 +1,8 @@
+Receipt
+Merchant ID: north
+Merchant: Northstar Audio
+Order: NA-1895
+Product: Portable Speaker
+SKU: SP-20
+Total: USD 69.90
+Purchased: 2026-12-02

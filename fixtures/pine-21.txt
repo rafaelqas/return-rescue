@@ -1,0 +1,9 @@
+Return policy
+Merchant ID: pine
+Merchant: Pine & Peak
+Valid from: 2026-01-01
+Valid through: 2026-12-31
+Starts: purchase
+Days: 21
+Proof: receipt
+Holiday: 2026-11-20 to 2026-11-30 until 2027-01-15

@@ -1,0 +1,8 @@
+Receipt
+Merchant ID: pine
+Merchant: Pine & Peak
+Order: PP-8310
+Product: Merino Beanie
+SKU: MB-2
+Total: USD 32.00
+Purchased: 2026-11-28

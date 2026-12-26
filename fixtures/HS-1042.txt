@@ -1,0 +1,8 @@
+Receipt
+Merchant ID: hearth
+Merchant: Hearth Supply
+Order: HS-1042
+Product: Ceramic Mug Set
+SKU: MG-12
+Total: USD 38.50
+Purchased: 2026-12-19
