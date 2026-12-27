@@ -1,0 +1,70 @@
+test_atomic_invalid_batch (tests.test_agent.AgentTests.test_atomic_invalid_batch) ... ok
+test_conflict_and_effective_date (tests.test_agent.AgentTests.test_conflict_and_effective_date) ... ok
+test_conflicting_sku (tests.test_agent.AgentTests.test_conflicting_sku) ... ok
+test_exact_money (tests.test_agent.AgentTests.test_exact_money) ... ok
+test_extension (tests.test_agent.AgentTests.test_extension) ... ok
+test_idempotent (tests.test_agent.AgentTests.test_idempotent) ... ok
+test_incomplete_receipt (tests.test_agent.AgentTests.test_incomplete_receipt) ... ok
+test_incremental_versions (tests.test_agent.AgentTests.test_incremental_versions) ... ok
+test_limits (tests.test_agent.AgentTests.test_limits) ... ok
+test_no_receipt (tests.test_agent.AgentTests.test_no_receipt) ... ok
+test_pdf_and_evidence (tests.test_agent.AgentTests.test_pdf_and_evidence) ... ok
+test_priority_and_calendar (tests.test_agent.AgentTests.test_priority_and_calendar) ... ok
+test_reassessment_and_withdrawal (tests.test_agent.AgentTests.test_reassessment_and_withdrawal) ... ok
+test_reject_name_only (tests.test_agent.AgentTests.test_reject_name_only) ... ok
+test_restart_in_new_process (tests.test_agent.AgentTests.test_restart_in_new_process) ... ok
+test_reuse_unchanged_proof (tests.test_agent.AgentTests.test_reuse_unchanged_proof) ... ok
+test_reviewed_history (tests.test_agent.AgentTests.test_reviewed_history) ... ok
+test_unclear_holiday (tests.test_agent.AgentTests.test_unclear_holiday) ... ok
+test_allowlist (tests.test_boundaries.GatewayTests.test_allowlist) ... ok
+test_isolation (tests.test_boundaries.GatewayTests.test_isolation) ... ok
+test_no_redirect_or_token_disclosure (tests.test_boundaries.GatewayTests.test_no_redirect_or_token_disclosure) ... ok
+test_only_granted_read (tests.test_boundaries.GatewayTests.test_only_granted_read) ... ok
+test_reject_unapproved_and_oversize (tests.test_boundaries.GatewayTests.test_reject_unapproved_and_oversize) ... ok
+test_timeout (tests.test_boundaries.GatewayTests.test_timeout) ... ok
+test_demo_origin_and_host (tests.test_boundaries.WebTests.test_demo_origin_and_host) ... ok
+test_no_files_or_admin (tests.test_boundaries.WebTests.test_no_files_or_admin) ... ok
+test_no_secrets (tests.test_boundaries.WebTests.test_no_secrets) ... ok
+test_read_only (tests.test_boundaries.WebTests.test_read_only) ... ok
+test_folder_two_phases_and_evidence (tests.test_protocol.FolderTests.test_folder_two_phases_and_evidence) ... ok
+test_new_document_private_only (tests.test_protocol.FolderTests.test_new_document_private_only) ... ok
+test_scope_and_incomplete_listing (tests.test_protocol.FolderTests.test_scope_and_incomplete_listing) ... ok
+test_limits_and_headers (tests.test_protocol.ProtocolTests.test_limits_and_headers) ... ok
+test_redirect_bounds (tests.test_protocol.ProtocolTests.test_redirect_bounds) ... ok
+test_retry_redirect_clean_headers (tests.test_protocol.ProtocolTests.test_retry_redirect_clean_headers) ... ok
+test_wire_transport (tests.test_protocol.ProtocolTests.test_wire_transport) ... ok
+test_chunked_and_concurrent_get (tests.test_protocol.ServerTests.test_chunked_and_concurrent_get) ... Task queue depth is 1
+Task queue depth is 2
+Task queue depth is 3
+Task queue depth is 4
+Task queue depth is 4
+Task queue depth is 4
+Task queue depth is 4
+Task queue depth is 4
+Task queue depth is 3
+Task queue depth is 3
+Task queue depth is 4
+Task queue depth is 4
+Task queue depth is 4
+Task queue depth is 4
+Task queue depth is 4
+Task queue depth is 4
+ok
+test_headers_host_budget (tests.test_protocol.ServerTests.test_headers_host_budget) ... ok
+test_date_transitions (tests.test_recovery.RecoveryTests.test_date_transitions) ... ok
+test_decision_consistency (tests.test_recovery.RecoveryTests.test_decision_consistency) ... ok
+test_event_pages_and_retirement (tests.test_recovery.RecoveryTests.test_event_pages_and_retirement) ... ok
+test_initial_retry (tests.test_recovery.RecoveryTests.test_initial_retry) ... ok
+test_pdf_limits (tests.test_recovery.RecoveryTests.test_pdf_limits) ... ok
+test_policy_and_punctuation (tests.test_recovery.RecoveryTests.test_policy_and_punctuation) ... ok
+test_lf_and_pins (tests.test_release.ReleaseTests.test_lf_and_pins) ... ok
+test_lifecycle_dry_run (tests.test_release.ReleaseTests.test_lifecycle_dry_run) ... ok
+test_release_scope (tests.test_release.ReleaseTests.test_release_scope) ... ok
+test_warm_is_not_suspend (tests.test_release.ReleaseTests.test_warm_is_not_suspend) ... ok
+test_end_to_end_with_mock_gateway (tests.test_snapshot.SnapshotTests.test_end_to_end_with_mock_gateway) ... ok
+
+----------------------------------------------------------------------
+Ran 48 tests in 36.470s
+
+OK
+{"documents_changed": 15, "cases_changed": 6}

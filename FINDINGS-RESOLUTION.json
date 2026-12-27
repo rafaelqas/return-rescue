@@ -1,0 +1,279 @@
+{
+  "baseline": "8cdbb4b",
+  "tag": "audit/antigravity-8cdbb4b",
+  "branch": "fix/antigravity-remediation",
+  "verdict": "LOCAL_CANDIDATE_PENDING_LIVE_VALIDATION",
+  "live_validated": false,
+  "findings": [
+    {
+      "id": "F-01",
+      "severity": "BLOCKER",
+      "title": "Box adapter fails closed on HTTP 302 Found redirects and HTTP 202 Accepted responses required by Box file downloads",
+      "status": "LOCAL_PASS_LIVE_PENDING",
+      "correction": "One manual HTTPS hop to dl.boxcloud.com with fresh identity-only request, two bounded 202 retries, stream and listing limits.",
+      "evidence": "rescue/gateway.py",
+      "regression": "test_retry_redirect_clean_headers, test_redirect_bounds, test_limits_and_headers",
+      "limitation": "Actual gateway responses and CDN behavior require a Sprite."
+    },
+    {
+      "id": "F-02",
+      "severity": "BLOCKER",
+      "title": "Live Fly Sprite deployment, Box OAuth connector, suspension/resume persistence, and judge-accessible public URL remain unverified and operationally contradictory",
+      "status": "BLOCKED_LIVE",
+      "correction": "Private recording and conditional live judging paths are separate. The checklist blocks sign-off without evidence.",
+      "evidence": "LIVE-VALIDATION-CHECKLIST.md",
+      "regression": "test_lifecycle_dry_run, test_warm_is_not_suspend",
+      "limitation": "Authorization, credit coverage, real Box and Sprite execution and judge access are outstanding."
+    },
+    {
+      "id": "F-03",
+      "severity": "HIGH",
+      "title": "A failed initial scan leaves an empty SQLite file that permanently crashes demo, status, and serve",
+      "status": "LOCAL_PASS",
+      "correction": "Begin the transaction before schema creation. Detect absent metadata and retry the demo, preserving prior successful snapshots.",
+      "evidence": "rescue/store.py",
+      "regression": "test_initial_retry, test_atomic_invalid_batch",
+      "limitation": "A malformed input must be corrected. No automatic deletion of corrupt databases."
+    },
+    {
+      "id": "F-04",
+      "severity": "HIGH",
+      "title": "Pinned pypdf==7.4.2 is affected by CVE-2026-156183 (CVSS 8.7 DoS via memory exhaustion on crafted PDFs)",
+      "status": "LOCAL_PASS_LIVE_PENDING",
+      "correction": "Removed pypdf. Run PDFium in a separate interpreter with a 384 MiB OS limit, eight-second timeout and page/text caps.",
+      "evidence": "rescue/pdf_worker.py",
+      "regression": "test_pdf_limits, test_pdf_and_evidence",
+      "limitation": "Windows limit tested. Verify Linux RLIMIT_AS and CPU limits on the target. Process isolation is not a full sandbox."
+    },
+    {
+      "id": "F-05",
+      "severity": "HIGH",
+      "title": "Runbook uses incorrect --label syntax and risks premature Sprite shutdown under public traffic with $0.30 spend cap",
+      "status": "LOCAL_PASS_LIVE_PENDING",
+      "correction": "Verified flyctl 0.5.42 colon labels and sizing flags offline. Retain the existing approved ceiling. Document delayed usage, excluded storage and UTC reset.",
+      "evidence": "docs/remediation/cli-help.txt",
+      "regression": "Offline create, spend-limit, usage and config update help comparison",
+      "limitation": "Account support and actual costs require authorized checks. No increase or uptime guarantee."
+    },
+    {
+      "id": "F-06",
+      "severity": "HIGH",
+      "title": "Box integration is strictly hardcoded to 16 pre-hashed fixture files with manual file-ID mapping, limiting real-world utility and hackathon autonomy",
+      "status": "LOCAL_PASS_LIVE_PENDING",
+      "correction": "Discover one non-root folder, enforce parent, marker, type, size, listing consistency and count. Keep strict pins for serving and isolate private CLI imports.",
+      "evidence": "rescue/sources.py",
+      "regression": "test_scope_and_incomplete_listing, test_new_document_private_only",
+      "limitation": "Real listing fields, allowlist and account grant pending. Scans remain operator-triggered."
+    },
+    {
+      "id": "F-07",
+      "severity": "HIGH",
+      "title": "Native <select> dropdown arrows wrap onto a second line in the Filter cases modal, and toast notifications are clipped behind open <dialog> modals",
+      "status": "LOCAL_PASS",
+      "correction": "Use a dedicated select caret and place polite, correctly pluralized feedback inside the active dialog.",
+      "evidence": "docs/remediation/filters.png",
+      "regression": "Browser filters and modal status checks, notice.png, mock-readonly-help.png",
+      "limitation": "Tested in Chrome."
+    },
+    {
+      "id": "F-08",
+      "severity": "MEDIUM",
+      "title": "Global 200-event cap in /api/cases silently erases per-case Decision History for older cases",
+      "status": "LOCAL_PASS",
+      "correction": "Add cursor pagination for activity and independently indexed case timelines.",
+      "evidence": "rescue/store.py",
+      "regression": "test_event_pages_and_retirement, test_folder_two_phases_and_evidence",
+      "limitation": "History remains on disk without automatic pruning."
+    },
+    {
+      "id": "F-09",
+      "severity": "MEDIUM",
+      "title": "Expired cases with missing proof and receipts containing a Delivered field produce contradictory UI states and misrouted CTAs",
+      "status": "LOCAL_PASS",
+      "correction": "Only delivery records establish delivery. Expired decisions suppress proof requests. Restrict the local delivery action to the matching missing-proof order and merchant.",
+      "evidence": "rescue/plan.py",
+      "regression": "test_decision_consistency, browser import and replay",
+      "limitation": "One item per order remains the supported model."
+    },
+    {
+      "id": "F-10",
+      "severity": "MEDIUM",
+      "title": "Retired documents lack active/retired status in /api/evidence/{id} and omit document IDs in retirement events",
+      "status": "LOCAL_PASS",
+      "correction": "Expose active state, retain retirement IDs, resolve older retirement records from prior activation events and label inactive sources.",
+      "evidence": "docs/remediation/retired.png",
+      "regression": "test_event_pages_and_retirement, browser retirement navigation",
+      "limitation": "Legacy recovery needs a previous activation event."
+    },
+    {
+      "id": "F-11",
+      "severity": "MEDIUM",
+      "title": "Policy validation overwrites earlier issues with a single string, accepts $0.00 receipts, and rejects benign real-world characters/blank PDFs atomically",
+      "status": "LOCAL_PASS",
+      "correction": "Accumulate policy defects, require positive totals and allow common punctuation. Quarantine unreadable documents in the separate private discovery mode.",
+      "evidence": "rescue/extract.py",
+      "regression": "test_policy_and_punctuation, test_pdf_limits, test_new_document_private_only",
+      "limitation": "Strict scans remain atomic. No OCR. Review quarantined exclusions before relying on results."
+    },
+    {
+      "id": "F-12",
+      "severity": "MEDIUM",
+      "title": "At 320px width, 'Delivered' breaks mid-word ('Delivere / d') in the Case modal dates bar",
+      "status": "LOCAL_PASS",
+      "correction": "Stack dates below 380 px and constrain word wrapping to long values.",
+      "evidence": "docs/remediation/mobile-dialog.png",
+      "regression": "Browser 320 px label line and dialog bounds checks",
+      "limitation": "Chrome viewport emulation."
+    },
+    {
+      "id": "F-13",
+      "severity": "MEDIUM",
+      "title": "Urgent deadline countdowns ('Tomorrow', '2 days left') are hidden on all viewports <= 800px (tablet and mobile)",
+      "status": "LOCAL_PASS",
+      "correction": "Preserve compact relative countdowns at all tested widths.",
+      "evidence": "docs/remediation/tablet.png",
+      "regression": "Browser countdown checks at seven widths, mobile320.png",
+      "limitation": "No physical device testing."
+    },
+    {
+      "id": "F-14",
+      "severity": "MEDIUM",
+      "title": "Missing font-display: swap combined with Cache-Control: no-store causes repeatable Flash of Invisible Text (FOIT)",
+      "status": "LOCAL_PASS",
+      "correction": "Use font-display swap and cache fonts and SVGs for an hour. JSON and HTML remain uncached.",
+      "evidence": "docs/remediation/font-fallback.png",
+      "regression": "test_headers_host_budget, browser capture while fonts were withheld",
+      "limitation": "Fallback font shape depends on the OS."
+    },
+    {
+      "id": "F-15",
+      "severity": "MEDIUM",
+      "title": "Ambiguous policy conflicts omit term summaries, 'Pending' is overused across states, dates mix ISO and localized formats, and Decision History links are opaque",
+      "status": "LOCAL_PASS",
+      "correction": "Compare policy lengths and anchors, localize dates, display cross-year dates and use named source chips and static timeline rows.",
+      "evidence": "docs/remediation/conflict.png",
+      "regression": "Browser conflict, date, named source and non-button timeline checks",
+      "limitation": "Source excerpts retain the original ISO format."
+    },
+    {
+      "id": "F-16",
+      "severity": "MEDIUM",
+      "title": "Box header parsing is brittle (Content-Type whitespace, Content-Encoding casing) and error handling strips all diagnostic context",
+      "status": "LOCAL_PASS_LIVE_PENDING",
+      "correction": "Normalize MIME and content encoding. Report approved file label, status and sanitized reason without URLs, IDs or response bodies.",
+      "evidence": "rescue/gateway.py",
+      "regression": "test_limits_and_headers, test_retry_redirect_clean_headers, test_timeout",
+      "limitation": "Private filenames use numbered labels. Real gateway headers pending."
+    },
+    {
+      "id": "F-17",
+      "severity": "MEDIUM",
+      "title": "Live persistence verification script only checks /api/cases and omits /api/evidence/{id} and platform state proof",
+      "status": "LOCAL_PASS_LIVE_PENDING",
+      "correction": "Compare all active evidence responses, case histories, original hashes and SQLite integrity. Bound wake retries. Capture sanitized lifecycle transitions and reject warm fallback.",
+      "evidence": "tests/live.py",
+      "regression": "test_folder_two_phases_and_evidence, test_lifecycle_dry_run, test_warm_is_not_suspend",
+      "limitation": "Real before, suspended, resumed, cold and restarted evidence pending."
+    },
+    {
+      "id": "F-18",
+      "severity": "MEDIUM",
+      "title": "Missing aria-current on active navigation, missing aria-hidden on 10 decorative SVGs, and low contrast on search label",
+      "status": "LOCAL_PASS",
+      "correction": "Mark active navigation, hide decorative SVGs, improve search contrast and expose atomic polite status feedback.",
+      "evidence": "web/index.html",
+      "regression": "Browser navigation, SVG, Enter and Escape focus checks",
+      "limitation": "Manual screen reader testing remains outside the local coverage."
+    },
+    {
+      "id": "F-19",
+      "severity": "LOW",
+      "title": "HEAD /health returns 405 without Allow header, and chunked POST bypasses empty CONTENT_LENGTH check",
+      "status": "LOCAL_PASS",
+      "correction": "Support HEAD, advertise Allow on 405 and preserve Waitress chunked framing for rejection even after dechunking.",
+      "evidence": "rescue/server.py",
+      "regression": "test_headers_host_budget, test_chunked_and_concurrent_get",
+      "limitation": "Waitress hook depends on the pinned version."
+    },
+    {
+      "id": "F-20",
+      "severity": "LOW",
+      "title": "Date-only scans log 'READY → READY' on urgency flips and silently mutate metadata.day when no case changes",
+      "status": "LOCAL_PASS",
+      "correction": "Record date-only changes and explicitly describe entry and exit from the deadline watch.",
+      "evidence": "rescue/store.py",
+      "regression": "test_date_transitions",
+      "limitation": "Review date advances on operator scans only."
+    },
+    {
+      "id": "F-21",
+      "severity": "LOW",
+      "title": "Case search cannot match formatted dollar amounts (e.g., '38.50') or status labels",
+      "status": "LOCAL_PASS",
+      "correction": "Include formatted currency and readable status in the search index.",
+      "evidence": "web/app.js",
+      "regression": "Browser queries for 38.50, $38.50, ready and missing proof",
+      "limitation": "English locale and supported currencies only."
+    },
+    {
+      "id": "F-22",
+      "severity": "LOW",
+      "title": "Activity feed uses identical green clock icons for all event types and mixes clickable buttons with non-clickable retirement rows",
+      "status": "LOCAL_PASS",
+      "correction": "Distinguish decision, import, retirement and date events with icons and link retired versions.",
+      "evidence": "docs/remediation/activity.png",
+      "regression": "Browser Activity and retired proof navigation",
+      "limitation": "Date-only rows are informational."
+    },
+    {
+      "id": "F-23",
+      "severity": "LOW",
+      "title": "Pinned httpx==0.29.0 has response decompression CVEs (CVE-2026-142228, CVE-2026-142229), currently mitigated by identity-only raw streaming",
+      "status": "LOCAL_PASS",
+      "correction": "Removed HTTPX from runtime and tests. Standard-library raw reads reject compressed bodies with no automatic decompression.",
+      "evidence": "requirements.txt",
+      "regression": "test_wire_transport, test_limits_and_headers",
+      "limitation": "Keep the host Python TLS and HTTP libraries maintained."
+    },
+    {
+      "id": "F-24",
+      "severity": "LOW",
+      "title": "Working-tree shell scripts have CRLF line endings on Windows despite .gitattributes",
+      "status": "LOCAL_PASS_LIVE_PENDING",
+      "correction": "Normalized shell scripts on disk and retained LF attributes. Check script bytes during packaging.",
+      "evidence": "scripts/bundle.py",
+      "regression": "test_lf_and_pins, git ls-files --eol, bash -n",
+      "limitation": "Linux service execution pending."
+    },
+    {
+      "id": "F-25",
+      "severity": "LOW",
+      "title": "SQLite `policies` table is written on every document change but never queried",
+      "status": "LOCAL_PASS",
+      "correction": "Replace the duplicate mutable policies projection with a view over active versioned documents.",
+      "evidence": "rescue/store.py",
+      "regression": "test_event_pages_and_retirement, compatibility scan",
+      "limitation": "The derived table migrates at the next successful write."
+    },
+    {
+      "id": "F-26",
+      "severity": "LOW",
+      "title": "Untracked local artifacts (.tmp/, data/return-rescue-source.zip, data/local.sqlite) sit in the project directory",
+      "status": "LOCAL_PASS",
+      "correction": "Package only explicit tracked paths into a source ZIP and runtime tarball with external SHA-256 sums.",
+      "evidence": "scripts/bundle.py",
+      "regression": "test_release_scope, two-build comparison and archive inspection",
+      "limitation": "Ignored local working files remain private. Never send a workspace copy."
+    },
+    {
+      "id": "F-27",
+      "severity": "LOW",
+      "title": "Public Sprite mode omits Host header allowlist and uses no reverse-proxy rate limiting",
+      "status": "LOCAL_PASS_LIVE_PENDING",
+      "correction": "Require exact Sprite hosts, reject foreign hosts and apply per-peer and global fixed windows alongside Waitress limits.",
+      "evidence": "rescue/server.py",
+      "regression": "test_headers_host_budget, test_chunked_and_concurrent_get",
+      "limitation": "Edge peer sharing, actual forwarded host, idle behavior and external load remain unverified."
+    }
+  ]
+}

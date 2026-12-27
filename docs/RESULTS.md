@@ -1,4 +1,6 @@
-# Local verification report
+# Historical local verification report · 8cdbb4b
+
+This report covers the audited baseline. See the [current test report](../TEST-REPORT.md) for the remediation candidate.
 
 Tested on Windows with CPython 3.12.10, SQLite WAL and Chrome. The demo date is 2026-12-26. No Fly resources, Box account, billing credits, external AI service or public URL were used.
 
