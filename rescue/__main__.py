@@ -1,8 +1,8 @@
 import argparse
 import hashlib
 import re
-import sqlite3
 import json
+import sqlite3
 from datetime import date
 from pathlib import Path
 
@@ -28,7 +28,7 @@ def main():
     parser = argparse.ArgumentParser(description="Return Rescue")
     parser.add_argument("command", choices=["demo", "scan", "serve", "status"], nargs="?", default="demo")
     parser.add_argument("--box", action="store_true", help="Use the separate Box database")
-    parser.add_argument("--manifest", type=Path, help="Approved file IDs and verified gateway prefix")
+    parser.add_argument("--manifest", type=Path, help="Approved folder or file IDs and verified gateway prefix")
     parser.add_argument("--proof", action="store_true", help="Include staged local evidence during scan")
     parser.add_argument("--as-of", type=date.fromisoformat, default=DEMO_DAY)
     parser.add_argument("--port", type=int, default=8080)

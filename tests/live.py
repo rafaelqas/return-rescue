@@ -82,7 +82,25 @@ def digest(db, get=read):
     return hashlib.sha256(encode(payload).encode()).hexdigest()
 
 
+class ExpectedSet:
+    """Check completeness before the application transaction, including on retry."""
+    name = "box"
+
+    def __init__(self, source, proof):
+        if source.name != self.name or source.quarantine:
+            raise ValueError("Only reviewed Box imports may be verified")
+        self.source, self.proof = source, proof
+
+    def collect(self):
+        result = list(self.source.collect())
+        expected = set(APPROVED) if self.proof else set(APPROVED) - {"proof.txt"}
+        if {name for name, raw in result} != expected:
+            raise RuntimeError("Wrong folder contents for this phase")
+        return result
+
+
 def scan_phase(db, source, proof):
+    source = ExpectedSet(source, proof)
     if proof:
         verify(overview(db), False)
     result = cycle(db, source, DEMO_DAY)

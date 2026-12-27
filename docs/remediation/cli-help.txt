@@ -1,0 +1,106 @@
+Offline help only. No organization or Sprite access.
+flyctl v0.5.42 · Windows x86_64 · SHA-256 of release zip
+64A3599DCC64CA2D3EB464C5591581390C7662BBC0E2798842F1750DB182ABC9
+
+fly-config-update.txt
+--url-auth is "public" (no authentication) or "sprite" (private; organization
+--url-auth.
+--idle-timeout and --auto-idle/--no-auto-idle apply at once, to a running
+  flyctl.exe sprites config update [flags] [sprite-name]
+  fly sprites config update --url-auth public
+  fly sprites config update my-sprite --label env:prod --label team:web
+  fly sprites config update my-sprite --max-ram-gb 16 --idle-timeout 30m
+                                             been idle for --idle-timeout
+      --idle-timeout duration                How long the sprite stays
+  -j, --json[=true|false]                    JSON output
+      --max-cpus int                         Number of vCPUs the sprite
+      --max-ram-gb float                     Memory the sprite can use, in GiB
+      --url-auth string                      URL authentication: "public"
+
+fly-create.txt
+These options require Sprites 2: --max-cpus, --max-ram-gb, --max-disk-gb,
+--ephemeral-disk, --idle-timeout, --no-auto-idle, --image and its auth options,
+--init, --service, --no-start, --required-label and --external-group-id. You
+--skip-console or --json is passed or flyctl isn't running interactively: no
+  flyctl.exe sprites create [flags] [sprite-name]
+  fly sprites create -o my-org dev-sprite --label env:dev
+  fly sprites create my-sprite --skip-console
+  fly sprites create my-sprite --max-cpus 4 --max-ram-gb 8 --idle-timeout 10m
+  fly sprites create my-sprite --service web:3000 --service db:5432:tcp --no-start
+      --idle-timeout duration                 How long the sprite stays
+  -j, --json[=true|false]                     JSON output
+      --max-cpus int                          Number of vCPUs the sprite
+      --max-ram-gb float                      Memory the sprite can use,
+      --no-start[=true|false]                 Create the sprite without
+      --skip-console[=true|false]             Exit after creating the
+
+fly-exec.txt
+it is piped or --stdin is passed. With --tty a pseudo-terminal is allocated;
+  flyctl.exe sprites exec [flags] -- <command> [args...]
+  printf 'hello' | fly sprites exec --stdin -- cat
+      --stdin[=true|false]             Read and forward stdin (without --tty)
+
+fly-list.txt
+it prints one sprite name per line, for use in scripts. Use --json for full
+  flyctl.exe sprites list [flags]
+  fly sprites list -o my-org --prefix dev
+  fly sprites list --json | jq '.sprites[].name'
+  -j, --json[=true|false]    JSON output
+      --prefix string        Only list sprites whose names start with
+
+fly-services-register.txt
+--port with --protocol (http, the default, or tcp) makes it an endpoint. The
+  flyctl.exe sprites services register [flags] [sprite-name] <service> [-- <command> [args...]]
+  fly sprites services register http --port 8080 -- python3 -m http.server 8080
+  fly sprites services register my-sprite worker --cmd "bin/worker --queue jobs" --restart on-failure
+  fly sprites services register db --port 5432 --protocol tcp --env PGDATA=/data -- postgres
+  -j, --json[=true|false]     JSON output
+      --port int              The port the service listens on, which
+      --protocol string       The endpoint's protocol: http (the default)
+      --restart string        When the command is restarted: always (the
+
+fly-services-status.txt
+  flyctl.exe sprites services status [flags] [sprite-name] <service>
+  fly sprites services status my-sprite web --json
+  -j, --json[=true|false]   JSON output
+
+fly-spend-limit-set.txt
+  flyctl.exe sprites spend-limit set [flags] [sprite-name] <usd>
+  -j, --json[=true|false]   JSON output
+
+fly-spend-limit.txt
+above the usage or removed, or the UTC month ends. Amounts are at the public
+  flyctl.exe sprites spend-limit [flags] [sprite-name]
+  flyctl.exe sprites spend-limit [command]
+  -j, --json[=true|false]   JSON output
+Use "flyctl.exe sprites spend-limit [command] --help" for more information about a command.
+
+fly-start.txt
+--cold boots from the sprite's files even when it is warm or suspended,
+  flyctl.exe sprites start [flags] [sprite-name]
+  fly sprites start --cold
+      --cold[=true|false]   Boot from the sprite's files, discarding what
+  -j, --json[=true|false]   JSON output
+
+fly-status.txt
+  flyctl.exe sprites info [flags] [sprite-name]
+  -j, --json[=true|false]   JSON output
+
+fly-stop.txt
+--cold keeps only the sprite's files and discards anything kept in memory.
+  flyctl.exe sprites stop [flags] [sprite-name]
+  fly sprites stop --cold
+      --cold[=true|false]           Keep only the sprite's files,
+  -j, --json[=true|false]           JSON output
+
+fly-suspend.txt
+A sprite that cannot be suspended, such as one with a network policy or an
+ephemeral disk, is stopped warm instead, and the result says why. --wake-after
+  flyctl.exe sprites suspend [flags] [sprite-name]
+  -j, --json[=true|false]           JSON output
+
+fly-usage.txt
+print a table of CPU, memory, storage and egress; --json carries every figure,
+  flyctl.exe sprites usage [flags] [sprite-name]
+  fly sprites usage --json | jq '.usage[0].cpu_time_sec'
+  -j, --json[=true|false]     JSON output
