@@ -1,7 +1,8 @@
 const $ = s => document.querySelector(s)
 const icon = name => '<svg aria-hidden="true"><use href="/icons.svg#'+name+'"/></svg>'
 const esc = x => String(x ?? '—').replace(/[&<>"']/g, c=>'&#'+c.charCodeAt(0)+';')
-const date = (x,full=false) => x ? new Date(x+'T00:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',year:full?'numeric':undefined,timeZone:'UTC'}) : 'Pending'
+const date = (x,full=false) => x ? new Date(x+'T00:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',year:full||x.slice(0,4)!==data.day.slice(0,4)?'numeric':undefined,timeZone:'UTC'}) : '—'
+const readable = text => esc(text.replace(/\b20\d\d-\d\d-\d\d\b/g,d=>date(d,true)))
 const money = p => p.currency ? new Intl.NumberFormat('en-US',{style:'currency',currency:p.currency}).format(p.minor/100) : '—'
 const states = {
  READY:['Ready','circle-check'], MISSING_PROOF:['Missing proof','file-question'],
@@ -10,7 +11,7 @@ const states = {
 const kinds = {policy:'Return policy',order:'Order details',receipt:'Receipt',confirmation:'Order confirmation',delivery:'Delivery record'}
 const stateTag = c => `<span class="tag ${c.state}">${states[c.state][0]}</span>`
 const thumb = p => ['WH-40','MG-12','IC-3','SP-20','MB-2','DP-9'].includes(p.sku) ?
-  `<span class="thumb ${p.sku}"><svg><use href="/items.svg#${p.sku}"/></svg></span>` : icon('package')
+  `<span class="thumb ${p.sku}"><svg aria-hidden="true"><use href="/items.svg#${p.sku}"/></svg></span>` : icon('package')
 const dialog=$('dialog')
 let data, filter='', search='', sort='priority', back='', toastTimer
 const hasProof=()=>data.documents.some(d=>d.name==='proof.txt')
@@ -22,12 +23,16 @@ async function api(path,opts) {
 }
 function notify(text) {
  clearTimeout(toastTimer)
- $('#toast').textContent=text
- toastTimer=setTimeout(()=>$('#toast').textContent='',4200)
+ const toast=$('#toast')
+ toast.textContent=text
+ toastTimer=setTimeout(()=>toast.textContent='',5000)
 }
 function render() {
  const view=['documents','activity'].includes(location.hash.slice(1))?location.hash.slice(1):'overview'
- document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('current',a.hash==='#'+view))
+ document.querySelectorAll('nav a').forEach(a=>{
+   if(a.classList.toggle('current',a.hash==='#'+view))a.setAttribute('aria-current','page')
+   else a.removeAttribute('aria-current')
+ })
  $('#source').textContent=data.source==='box'?'Box snapshot':'Local demo'
  const urgent=data.cases.filter(c=>c.urgent)
  const title={overview:'Return overview',activity:'Activity',documents:'Documents'}[view]
@@ -48,7 +53,7 @@ function render() {
  }else if(view==='documents'){
  html+=`<section class="panel"><h2>Source documents <small>${data.documents.length}</small></h2>${data.documents.map(docRow).join('')}</section>`
  }else{
- html+='<section class="panel"><h2>Processing history</h2>'+data.events.map(eventRow).join('')+'</section>'
+ html+='<section class="panel"><h2>Processing history</h2>'+eventsPage({events:data.events,next:data.next_event})+'</section>'
  }
  $('#main').innerHTML=html
  if(view==='overview'){
@@ -59,7 +64,7 @@ function render() {
 function list(){
  const filtered=data.cases.filter(c=>
   (!filter||(filter==='soon'?c.urgent:c.state===filter)) &&
-  Object.values(c.purchase).join(' ').toLowerCase().includes(search.trim().toLowerCase()))
+  [...Object.values(c.purchase),money(c.purchase),states[c.state][0],c.state].join(' ').toLowerCase().includes(search.trim().toLowerCase()))
  if(sort==='deadline')filtered.sort((a,b)=>(a.deadline||'z').localeCompare(b.deadline||'z'))
  $('.stats').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(filter===b.dataset.filter)))
  $('#count').textContent=filtered.length
@@ -77,39 +82,61 @@ function list(){
 function docRow(d){
  return `<button class="doc" data-doc="${d.id}">${icon(d.kind==='delivery'?'truck':'file-text')}<span><strong>${esc(d.name)}</strong><em>${kinds[d.kind]} · ${esc(d.fields.merchant)} · v${d.version}</em></span>${icon('chevron-right')}</button>`
 }
-function eventRow(e){
+function eventsPage(page,subject=''){
+ const rows=page.events.map(e=>eventRow(e,subject)+(e.sources||[]).map(s=>
+   `<button class="link chip" data-doc="${s.id}">${esc(s.name)} v${s.version}${s.active?'':' · Retired'}</button>`).join('')).join('')
+ return rows+(page.next?`<button class="outline more" data-next="${page.next}" data-subject="${subject}">Earlier events</button>`:'')
+}
+function eventRow(e,subject){
  const target=e.subject && findCase(e.subject)?'data-case="'+e.subject+'"':e.snapshot?.document?'data-doc="'+e.snapshot.document+'"':''
- const label=e.snapshot?.purchase?.product||'Document'
+ const retired=e.message.startsWith('Retired ')
+ const glyph=e.subject?(states[e.snapshot?.state]?.[1]||'history'):retired?'undo-2':e.snapshot?.document?'file-text':'calendar-days'
+ const label=e.snapshot?.purchase?.product||(e.snapshot?.document?'Document':'Review')
  const msg=e.message.replace(/MISSING_PROOF|AMBIGUOUS|EXPIRED|READY/g,s=>states[s][0])
- const tag=target?'button':'div'
- return `<${tag} class="event" ${target}>${icon('history')}<span><strong>${esc(label)}</strong> · ${esc(msg)}<em>${esc(e.recorded.slice(0,19).replace('T',' '))} UTC · Review date ${date(e.day,true)}</em></span></${tag}>`
+ const tag=target&&!subject?'button':'div'
+ return `<${tag} class="event ${retired?'retired':e.snapshot?.state||''}" ${subject?'':target}>${icon(glyph)}<span><strong>${esc(label)}</strong> · ${readable(msg)}<em>${date(e.recorded.slice(0,10),true)} · ${esc(e.recorded.slice(11,19))} UTC · Review date ${date(e.day,true)}</em></span></${tag}>`
 }
 function modal(title,body){
+ const toast=$('#toast')
+ document.body.append(toast)
  dialog.innerHTML=`<div class="modalhead"><h2 id="title">${esc(title)}</h2><button data-action="close" aria-label="Close">${icon('x')}</button></div><div class="body">${body}</div>`
+ dialog.querySelector('.modalhead').after(toast)
  if(!dialog.open)dialog.showModal()
  dialog.scrollTop=0
  dialog.querySelector('button').focus({preventScroll:true})
 }
-function details(id){
+dialog.addEventListener('close',()=>{
+ const toast=$('#toast')
+ if(!dialog.open){
+   toast.textContent=''
+   document.body.append(toast)
+   if(document.activeElement===document.body)$('[data-action="import"],[data-action="refresh"]')?.focus()
+ }
+})
+async function details(id){
+ const timeline=await api('/api/cases/'+id+'/events')
  back=id
  const c=findCase(id), p=c.purchase
+ const deliveryNote=c.policy&&c.policy.starts==='purchase'&&!c.policy.required.includes('delivery')?'Not required':c.missing.includes('delivery')?'Missing':'—'
+ const recovered=timeline.events.some(e=>e.message.includes('MISSING_PROOF → READY'))
  modal(p.product||'Return case',`
  <div class="detail">${thumb(p)}<div><strong>${esc(p.merchant)} · #${esc(p.order)}</strong><em>SKU ${esc(p.sku)} · ${money(p)}</em></div>${stateTag(c)}</div>
- <div class="dates">${[['Purchased',p.purchased],['Delivered',p.delivered],['Return by',c.deadline]].map(([key,val])=>'<div>'+key+'<strong>'+date(val,true)+'</strong></div>').join('')}</div>
- <h3>Decision</h3><p>${esc(c.issues.join('. ')||c.rule||'The window starts on delivery. No verified delivery date yet.')}</p>
+ <div class="dates">${[['Purchased',p.purchased],['Delivered',p.delivered],['Return by',c.deadline]].map(([key,val])=>'<div><span>'+key+'</span><strong>'+(key==='Delivered'&&!val?deliveryNote:date(val,true))+'</strong></div>').join('')}</div>
+ <h3>Decision</h3><p>${readable(c.issues.join('. ')||c.rule||'The window starts on delivery. No verified delivery date yet.')}</p>
  ${c.policy?'<p>Required proof · '+esc(c.policy.required.join(', '))+'</p>':''}
- ${c.missing.length?'<p><strong>Missing · '+esc(c.missing.join(', '))+'</strong></p>':''}
- <h3>Next steps</h3><ol>${c.actions.map(x=>'<li>'+esc(x)+'</li>').join('')}</ol>
- ${data.interactive&&c.missing.includes('delivery')&&!hasProof()?'<button class="primary" data-action="import">Add delivery evidence</button>':''}
+ ${c.state==='MISSING_PROOF'&&c.missing.length?'<p><strong>Missing · '+esc(c.missing.join(', '))+'</strong></p>':''}
+ <h3>Next steps</h3><ol>${c.actions.map(x=>'<li>'+readable(x)+'</li>').join('')}</ol>
+ ${data.interactive&&p.merchant_id==='hearth'&&p.order==='HS-1042'&&c.state==='MISSING_PROOF'&&c.missing.includes('delivery')&&!hasProof()?'<button class="primary" data-action="import">Add delivery evidence</button>':''}
  <h3>Linked evidence</h3>${data.documents.filter(d=>c.evidence.includes(d.id)).map(docRow).join('')}
- <h3>Decision history</h3>${data.events.filter(e=>e.subject===id).map(e=>eventRow(e)+
- e.snapshot.evidence.map(n=>`<button class="link" data-doc="${n}">Source #${n}</button>`).join('')).join('')}
+ <h3>Decision history</h3>${recovered&&c.state==='READY'&&!data.interactive?'<p class="notice">New evidence resolved the missing proof. Compare both reviews below.</p>':''}
+ ${eventsPage(timeline,id)}
  <p class="muted">An estimate based on available documents. Check with the merchant before returning an item.</p>`)
 }
 async function documentView(id){
  const d=await api('/api/evidence/'+id)
  modal(d.name,`${back?'<button class="link" data-case="'+back+'">← Back to case</button>':''}
- <h3>${kinds[d.kind]} · Source #${id} · Version ${d.version}</h3>
+ <h3>${kinds[d.kind]} · Version ${d.version} <span class="tag ${d.active?'READY':'EXPIRED'}">${d.active?'Active':'Retired'}</span></h3>
+ ${d.active?'':'<p>This version is kept for history and no longer affects the current decision.</p>'}
  <div class="facts">${d.facts.map(f=>`<div><em>Page ${f.page}</em><code>${esc(f.excerpt)}</code></div>`).join('')}</div>
  <h3>SHA-256</h3><code>${d.hash}</code>`)
 }
@@ -133,6 +160,18 @@ async function click(e){
  if(!b)return
  const d=b.dataset
  if(!dialog.open)back=''
+ if(d.next){
+   const path=d.subject?'/api/cases/'+d.subject+'/events':'/api/events'
+   b.disabled=true
+   try{
+     const page=await api(path+'?before='+d.next)
+     b.insertAdjacentHTML('afterend',eventsPage(page,d.subject))
+     const first=b.nextElementSibling
+     b.remove()
+     if(first){first.tabIndex=-1;first.focus()}
+   }finally{b.disabled=false}
+   return
+ }
  if(d.case)return details(d.case)
  if(d.doc)return documentView(d.doc)
  if(d.filter){filter=filter===d.filter?'':d.filter; list();return}
@@ -151,9 +190,9 @@ async function click(e){
  filter=search=''
  await load()
  const changed=data.cases.find(c=>c.purchase.order==='HS-1042')
- if(changed)details(changed.id)
+ if(changed)await details(changed.id)
  else dialog.close()
- notify(result.cases_changed+' case(s) reassessed')
+ notify(result.cases_changed+(result.cases_changed===1?' case reassessed':' cases reassessed'))
  }finally{b.disabled=false}
  break}
  case 'help':modal('Demo guide',`<p>This review uses fictional purchases as of ${date(data.day,true)}.</p><ol>
