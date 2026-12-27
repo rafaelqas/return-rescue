@@ -63,8 +63,8 @@ class GatewayTests(unittest.TestCase):
             list(self.source(stall).collect())
 
     def test_allowlist(self):
-        for files in [{}, {"../proof.txt": "12"}, {"x.txt": "3/content"},
-                      {"x.txt": "1", "y.txt": "1"}, {f"{n}.txt": str(n+1) for n in range(41)}]:
+        for files in [{}, {"../proof.txt": "12"}, {"private.txt": "24"}, {"proof.txt": "3/content"},
+                      {"proof.txt": "1", "HS-1042.txt": "1"}, {f"{n}.txt": str(n+1) for n in range(41)}]:
             with self.assertRaises(ValueError):
                 Box(PREFIX, files)
         for bad in ["https://example.org", PREFIX + "/..", PREFIX + "?token=secret"]:

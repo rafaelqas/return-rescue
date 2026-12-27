@@ -112,6 +112,28 @@ class AgentTests(unittest.TestCase):
         self.assertEqual(self.case("HS-1042")["state"], "MISSING_PROOF")
         self.assertEqual(evidence(self.path, 16)["kind"], "delivery")
 
+    def test_reuse_unchanged_proof(self):
+        self.scan(True)
+        self.scan()
+        self.scan(True)
+        with database(self.path) as db:
+            self.assertEqual(db.execute("SELECT count(*) FROM documents").fetchone()[0], 16)
+
+    def test_reviewed_history(self):
+        from rescue.__main__ import check_public
+        check_public(self.path)
+        self.change("HS-1042.txt", "38.50", "12.00")
+        self.scan()
+        self.change("HS-1042.txt", "12.00", "38.50")
+        self.scan()
+        with self.assertRaises(ValueError):
+            check_public(self.path)
+
+    def test_incomplete_receipt(self):
+        self.change("HS-1042.txt", "Total: USD 38.50", "")
+        self.scan(True)
+        self.assertEqual(self.case("HS-1042")["missing"], ["receipt"])
+
     def test_incremental_versions(self):
         self.change("north-10.txt", "Days: 10", "Days: 12")
         with patch("rescue.store.extract", wraps=extract) as parser:

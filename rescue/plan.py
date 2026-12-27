@@ -58,7 +58,9 @@ def resolve(documents, day):
         missing = []
         if not issues:
             proofs = {d["kind"] for d in docs
-                      if d["kind"] != "delivery" or d["fields"].get("delivered")}
+                      if (d["kind"] != "delivery" or d["fields"].get("delivered"))
+                      and (d["kind"] != "receipt" or
+                           ("minor" in d["fields"] and d["fields"].get("purchased")))}
             required = set(policy["required"])
             if policy["starts"] == "delivery":
                 required.add("delivery")

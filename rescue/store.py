@@ -91,6 +91,12 @@ def cycle(path, source: Source, day: date):
             if not raw:
                 event(None, f"Retired {name}")
                 continue
+            archived = db.execute("SELECT id,version FROM documents WHERE name=? AND hash=?",
+                                  (name, digest)).fetchone()
+            if archived:
+                db.execute("UPDATE documents SET active=1 WHERE id=?", (archived["id"],))
+                event(None, f"Restored {name} v{archived['version']}", {"document": archived["id"]})
+                continue
             kind, fields, facts = extract(name, raw)
             version = db.execute("SELECT COALESCE(MAX(version),0)+1 FROM documents WHERE name=?",
                                  (name,)).fetchone()[0]
