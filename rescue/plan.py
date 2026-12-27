@@ -21,7 +21,8 @@ def resolve(documents, day):
         purchase, issues = {}, []
         for field in ("merchant", "merchant_id", "order", "product", "sku", "currency",
                       "minor", "purchased", "delivered"):
-            values = {d["fields"][field] for d in docs if field in d["fields"]}
+            values = {d["fields"][field] for d in docs if field in d["fields"]
+                      and (field != "delivered" or d["kind"] == "delivery")}
             if len(values) > 1:
                 issues.append("Conflicting " + field.replace("_", " "))
             purchase[field] = values.pop() if len(values) == 1 else None
@@ -47,10 +48,15 @@ def resolve(documents, day):
             if not candidates:
                 issues.append("No policy verified for this merchant and purchase date")
             if len(candidates) > 1:
-                issues.append("Multiple policies cover this purchase")
+                terms = [f"{d['fields'].get('days', '?')} days from {d['fields'].get('starts', '?')}"
+                         for d in candidates]
+                issues.append("Multiple policies cover this purchase · " + " vs ".join(terms))
         policy = candidates[0]["fields"] if len(candidates) == 1 else None
-        if policy and policy.get("issue"):
-            issues.append(policy["issue"])
+        for candidate in candidates:
+            terms = candidate["fields"]
+            issues.extend(terms.get("issues", []))
+            if "issue" in terms:  # retained decisions from the audited schema
+                issues.append(terms["issue"])
         if policy and policy["merchant"] != purchase["merchant"]:
             issues.append("Verify the merchant name against its ID")
 
@@ -60,7 +66,7 @@ def resolve(documents, day):
             proofs = {d["kind"] for d in docs
                       if (d["kind"] != "delivery" or d["fields"].get("delivered"))
                       and (d["kind"] != "receipt" or
-                           ("minor" in d["fields"] and d["fields"].get("purchased")))}
+                           (d["fields"].get("minor", 0) > 0 and d["fields"].get("purchased")))}
             required = set(policy["required"])
             if policy["starts"] == "delivery":
                 required.add("delivery")
@@ -81,6 +87,7 @@ def resolve(documents, day):
             actions = ["Compare the source documents and confirm the disputed terms before planning a return."]
         elif deadline and deadline < day:
             state = "EXPIRED"
+            missing = []
             actions = ["Check for an updated policy or an exception before ruling out an exchange."]
         elif missing:
             state = "MISSING_PROOF"

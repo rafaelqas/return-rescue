@@ -6,7 +6,7 @@ from tempfile import TemporaryDirectory
 from unittest.mock import patch
 from wsgiref.util import setup_testing_defaults
 
-import httpx
+from tests.transport import reply, transport
 
 from rescue.__main__ import DEMO_DAY
 from rescue.server import application
@@ -18,10 +18,10 @@ PREFIX = "http://sprite.internal/v1/gateway/box/fictional-id"
 
 class GatewayTests(unittest.TestCase):
     def source(self, handler):
-        return Box(PREFIX, {"proof.txt": "42"}, transport=httpx.MockTransport(handler))
+        return Box(PREFIX, {"proof.txt": "42"}, transport=transport(handler))
 
     def response(self, raw, mime="text/plain", **headers):
-        return httpx.Response(200, stream=httpx.ByteStream(raw), headers={"Content-Type": mime, **headers})
+        return reply(200, body=raw, headers={"Content-Type": mime, **headers})
 
     def test_only_granted_read(self):
         fixture = (FIXTURES / "proof.txt").read_bytes()
@@ -29,8 +29,8 @@ class GatewayTests(unittest.TestCase):
 
         def handler(request):
             seen.append((request.method, str(request.url)))
-            self.assertNotIn("authorization", request.headers)
-            self.assertNotIn("cookie", request.headers)
+            self.assertNotIn("authorization", {k.lower() for k in request.headers})
+            self.assertNotIn("cookie", {k.lower() for k in request.headers})
             return self.response(fixture)
 
         with patch.dict(os.environ, {"BOX_TOKEN": "canary-secret"}):
@@ -42,7 +42,7 @@ class GatewayTests(unittest.TestCase):
 
         def handler(request):
             calls.append(request.url)
-            return httpx.Response(302, headers={"location": "https://example.invalid/canary-secret"})
+            return reply(302, headers={"location": "https://example.invalid/canary-secret"})
 
         with self.assertRaises(ValueError) as ex:
             list(self.source(handler).collect())
@@ -52,13 +52,13 @@ class GatewayTests(unittest.TestCase):
     def test_reject_unapproved_and_oversize(self):
         for r in [self.response(b"wrong bytes"), self.response(b"x", "text/html"),
                   self.response(b"x", **{"Content-Length": str(MAX_SIZE + 1)}),
-                  self.response(b"x" * (MAX_SIZE + 1)), httpx.Response(403)]:
+                  self.response(b"x" * (MAX_SIZE + 1)), reply(403)]:
             with self.assertRaises(ValueError):
                 list(self.source(lambda req: r).collect())
 
     def test_timeout(self):
         def stall(req):
-            raise httpx.ReadTimeout("canary-secret")
+            raise TimeoutError("canary-secret")
         with self.assertRaisesRegex(ValueError, "rejected"):
             list(self.source(stall).collect())
 
