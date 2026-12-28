@@ -29,7 +29,7 @@ python3 -m venv .venv
 
 Open [the dashboard](http://127.0.0.1:8080/). Use `--port 8090` if needed. Stop with Ctrl+C. First launch imports 15 documents. A later launch reads the saved state. Select **Add evidence → Import and reassess** to include the staged sixteenth document. **Manage evidence → Replay without proof** removes it from the active set while retaining history.
 
-[Demo script](docs/DEMO.md) · [Private deployment and Box checks](docs/SPRITE.md) · [Results and limitations](TEST-REPORT.md) · [Mobile preview](docs/mobile.png) · [Reassessment](docs/reassessed.png)
+[One-minute case study](docs/SHOWCASE.md) · [Demo script](docs/DEMO.md) · [Private deployment and Box checks](docs/SPRITE.md) · [Results and limitations](TEST-REPORT.md) · [Mobile preview](docs/mobile.png) · [Reassessment](docs/reassessed.png)
 
 ## Operator commands
 
