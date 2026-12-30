@@ -1,6 +1,6 @@
 # Live validation gates
 
-**All live boxes are unchecked.** Local evidence and simulated HTTP cannot close these gates. The procedure and parameter references are in [SPRITE.md](docs/SPRITE.md). Do not initiate any provider action without the relevant authorization.
+**Reusable blank worksheet.** The [December 30 session report](docs/LIVE-RESULTS.md) records completed checks and remaining limits. Local evidence and simulated HTTP cannot close these gates. The procedure and parameter references are in [SPRITE.md](docs/SPRITE.md). Do not initiate any provider action without the relevant authorization.
 
 ## Approval and cost
 

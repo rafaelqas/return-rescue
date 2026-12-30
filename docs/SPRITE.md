@@ -1,6 +1,6 @@
 # Private Sprites 2 runbook
 
-**Release candidate. No live validation yet.** All commands below that contact a provider are for a subsequent authorized session. Do not run them until one free, persistent Sprite and the isolated fictional Box account are approved. Never add a card, use another account, increase a spending limit, publish or revoke access as part of this procedure.
+**Historical procedure for future authorized sessions.** See the [verified private run](LIVE-RESULTS.md). All commands below that contact a provider are for a subsequent authorized session. Do not run them until one free, persistent Sprite and the isolated fictional Box account are approved. Never add a card, use another account, increase a spending limit, publish or revoke access as part of this procedure.
 
 ## Local preflight
 

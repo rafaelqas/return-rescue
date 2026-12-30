@@ -3,7 +3,7 @@
 
 Return Rescue turns fictional holiday receipts, order records, deliveries and merchant policies into a prioritized return desk. Every decision links to document versions and page excerpts. It never initiates a return, contacts a merchant or handles money.
 
-**Local release candidate.** All 27 audit items have a disposition. Live Box authorization, deployment, suspension, cold restart and judge access are pending. See the [remediation report](REMEDIATION-REPORT.md), [test results](TEST-REPORT.md) and [live gates](LIVE-VALIDATION-CHECKLIST.md).
+**Private Sprite and Box run completed.** [Read the December 30 results](docs/LIVE-RESULTS.md) for the one-case change and matching snapshots after suspension and cold restart. The temporary Sprite has been removed. Judge access remains pending. See the [remediation report](REMEDIATION-REPORT.md), [test results](TEST-REPORT.md) and [live gates](LIVE-VALIDATION-CHECKLIST.md).
 
 ![Dashboard with two upcoming deadlines](docs/overview.png)
 

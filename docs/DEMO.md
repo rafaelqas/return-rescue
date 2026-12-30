@@ -10,6 +10,8 @@ Start with the local demo on December 26, 2026. If it already includes proof, us
 
 6. **Optional replay** — Manage evidence → Replay without proof. In Activity, open Retired proof.txt. Verify the version remains readable with the Retired label. Find the mug by searching for $38.50 or Missing proof. In Decision history, use named file links to compare versions.
 
+See the [verified session results](LIVE-RESULTS.md) for the December 30 recording. The shot list below is a production guide.
+
 ## Recording a verified run • 75 seconds
 
 Use this shot list only after approval and a successful [private run](SPRITE.md). The narration describes expected results. Record actual output and omit any unsupported statement. Use the dedicated fictional account. Crop account details, URL bars, connection IDs, folder IDs, signed links, notifications and terminal prompts before sharing. Show the source, filenames and status summaries. Label any time cuts. Keep the original private evidence.

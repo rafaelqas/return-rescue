@@ -32,4 +32,4 @@ A persistent Sprite lets a personal agent keep its evidence and history between 
 
 ## Evidence and scope
 
-The [test report](../TEST-REPORT.md) covers local execution, including simulated protocol responses. The [live checklist](../LIVE-VALIDATION-CHECKLIST.md) tracks the separate Sprite and Box verification. This candidate has no recorded live result. See the [demo script](DEMO.md) for a short walkthrough.
+The [test report](../TEST-REPORT.md) covers local execution, including simulated protocol responses. The [live checklist](../LIVE-VALIDATION-CHECKLIST.md) tracks the separate Sprite and Box verification. The [December 30 private run](LIVE-RESULTS.md) verified both imports, suspension and a cold restart. See the [demo script](DEMO.md) for a short walkthrough.
