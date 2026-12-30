@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' file:; media-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>Return Rescue · A holiday return on Fly Sprites and Box</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#143832;background:#f5f6ef;font:17px/1.55 system-ui,sans-serif}
+.wrap{width:min(1120px,90%);margin:auto}
+header{background:#063e3a;color:#fff;padding:24px 0 54px}
+nav,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{border-bottom:1px solid #ffffff45;padding-bottom:18px}
+nav b{font-size:21px;letter-spacing:-.04em}nav span,.kicker{font-size:12px;font-weight:750;letter-spacing:.11em;text-transform:uppercase}
+nav span{color:#ffda95}
+.hero,.comparison{display:grid;align-items:center;grid-template-columns:4fr 6fr;gap:5%;margin-top:42px}
+h1,h2{font-size:clamp(32px,3.9vw,54px);line-height:1.06;letter-spacing:-.045em;margin:16px 0}
+h2{font-size:clamp(29px,3vw,42px)}
+p{margin:12px 0 20px}
+header p,header small{color:#d3eae3}
+a{color:#07574f;text-underline-offset:4px;font-weight:650}
+header a{color:white}small{font-size:14px;display:block}
+video{width:100%;border:1px solid #ffffff42;border-radius:16px;background:#074944;display:block;aspect-ratio:16/9;object-fit:contain}
+figure{margin:0;min-width:0}
+figcaption{font-size:14px;margin-top:12px}
+main{padding:8px 0 32px}.kicker{color:#087365}header .kicker{color:#ffda95}
+.comparison{grid-template-columns:1fr 1fr;align-items:start;gap:7%;margin:54px auto}
+.panel{background:white;border-radius:20px;padding:24px;border:1px solid #d7e5df}
+.panel img{display:block;width:100%;height:auto}
+.choice{display:flex;flex-wrap:wrap;gap:8px}
+label{padding:10px 14px;border-radius:12px;cursor:pointer;background:#e9f2ec;display:flex;align-items:center;gap:6px;font-weight:650}
+input{accent-color:#07574f;width:18px;height:18px}
+label:has(:checked){background:#074944;color:#fff}
+label:focus-within,:focus-visible{outline:3px solid #e3961a;outline-offset:3px}
+.after,.panel:has(#after:checked) .before{display:none}.panel:has(#after:checked) .after{display:block}
+.crop{max-height:395px;overflow:hidden;border-radius:12px}
+ul{padding-left:20px}li{margin-bottom:9px}
+details{padding:15px 0;border-top:1px solid #cadad1}summary{font-weight:700;cursor:pointer}
+code{overflow-wrap:anywhere;font-size:14px}
+footer{padding:18px 0;border-top:1px solid #cadad1;font-size:14px}
+@media(max-width:840px){.hero,.comparison{grid-template-columns:1fr;gap:24px;margin-top:24px}.comparison{margin-bottom:28px}header{padding-bottom:30px}.panel{padding:14px}.crop{max-height:65vw}label{font-size:15px;padding:9px}nav{gap:4px}body{font-size:16px}}
+</style>
+<header><div class="wrap">
+<nav><b>Return Rescue</b><span>Fly.io Hack-mas 2026</span></nav>
+<div class="hero">
+<div><div class="kicker">Santa’s Reverse Logistics</div>
+<h1>When are the mugs due back?</h1>
+<p>The receipt says December 19. The store gives you 14 days from delivery. Watch one file change the answer.</p>
+<small>Recorded on a private Fly Sprite with the official Box connector. All documents are fictional.</small></div>
+<figure><video controls playsinline preload="metadata" poster="promo/share.png" aria-label="Return Rescue recorded demonstration">
+<source src="demo/return-rescue.mp4" type="video/mp4">
+<track kind="subtitles" src="demo/en.vtt" srclang="en" label="English">
+<track kind="subtitles" src="demo/pt-BR.vtt" srclang="pt-BR" label="Português (Brasil)">
+</video><figcaption>75 seconds · Silent, with English text and EN / PT-BR subtitles · <a href="demo/return-rescue.mp4" download>Download video</a></figcaption></figure>
+</div></div></header>
+<main class="wrap">
+<section class="comparison"><div>
+<div class="kicker">Case HS-1042 · Ceramic Mug Set</div>
+<h2>Compare the two decisions</h2>
+<p>Switch between captures from the December 30 run. This page displays recorded results. The temporary Sprite has been removed and this page has no access to Box.</p>
+<ul><li><strong>15 files.</strong> The agent found six purchases. The mugs had a receipt but no delivery date.</li>
+<li><strong>16 files.</strong> The operator added <code>proof.txt</code> to Box. It matched Hearth Supply and HS-1042. Delivery on December 22 put the deadline on January 5.</li>
+<li><strong>One case changed.</strong> Repeating each scan changed zero documents and zero decisions. Two conflicting policies still left the camera under review.</li></ul>
+<small>Review date fixed at December 26, 2026. Dates are estimates. The merchant decides eligibility.</small></div>
+<section class="panel" aria-label="Captured decisions">
+<div class="choice" role="group" aria-label="View a scan">
+<label><input name="scan" type="radio" id="before" checked>First scan</label>
+<label><input name="scan" type="radio" id="after">With proof</label></div>
+<div class="before"><p><b>Missing proof</b> · No deadline yet</p><div class="crop"><img src="demo/before.png" alt="The delivery date and return deadline are both missing."></div><a href="demo/before.png">Open first capture</a></div>
+<div class="after"><p><b>Ready</b> · Return by January 5, 2027</p><div class="crop"><img src="promo/box-reassessed.png" alt="Delivery on December 22 plus 14 calendar days gives January 5."></div><a href="promo/box-reassessed.png">Open second capture</a></div>
+</section></section>
+<details open><summary>What survived a cold restart?</summary>
+<p>We removed the Sprite’s access to Box before testing persistence. The review, 16 evidence records, six case histories and SQLite records produced the same SHA-256 before suspension, after resuming and after restarting from cold.</p>
+<p><code>1f320922952266518942bb0bdfa0f95f46edbe8fe8c09d1695b9c5a2e1a0cf98</code></p>
+<a href="demo/lifecycle.jsonl" download>Download the session log</a></details>
+<details><summary>Read the video transcript</summary>
+<p>When does the return window close for a Christmas gift? On a private Fly Sprite, the agent read 15 fictional documents through the official Box connector. The headphones are due tomorrow. The daypack has one more day.</p>
+<p>Two policies cover the camera. One gives 14 days, the other 30. The agent asks for a review. These mugs have a receipt. The store starts counting 14 days from delivery. When did they arrive? The order PDF confirms December 19 as the purchase date. It says nothing about delivery.</p>
+<p>I added proof.txt to the same folder. The merchant and order match. The mugs arrived on December 22. The agent adds 14 days to December 22. The evidence is complete and the return deadline is January 5. The history shows exactly which document moved the case from Missing proof to Ready.</p>
+<p>Only the mugs changed. Repeating each scan produced zero further changes. With Box access removed from the Sprite, the saved review matched after suspension and again after a cold restart. Every deadline has a source. The store decides whether to accept the return.</p>
+<p>You decide what to return. The agent keeps the evidence together.</p>
+</details>
+<details><summary>How was the session isolated?</summary>
+<p>Only a dedicated fictional Box account was used. Box required read and write scope. The agent issued GET requests to approved paths only. Each file was checked against a reviewed SHA-256. The service was private and read-only.</p>
+<p>Fly’s partial usage report recorded 22.86 CPU seconds and 0.0356 GiB-hours of memory. We verified deletion of the only Sprite at 03:32 UTC on December 30, 2026. No Sprite retained connector access.</p></details>
+</main>
+<footer class="wrap"><span>Return Rescue · Recorded demonstration</span><a href="demo/credits.txt">Licenses and credits</a></footer>
+</html>

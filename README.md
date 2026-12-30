@@ -1,15 +1,37 @@
 # Return Rescue
-### Santa’s Reverse Logistics
+**Santa’s Reverse Logistics · Fly.io Hack-mas 2026**
 
-Return Rescue turns fictional holiday receipts, order records, deliveries and merchant policies into a prioritized return desk. Every decision links to document versions and page excerpts. It never initiates a return, contacts a merchant or handles money.
+A receipt says December 19. The store gives you 14 days from delivery. When should you return the gift?
 
-**Private Sprite and Box run completed.** [Read the December 30 results](docs/LIVE-RESULTS.md) for the one-case change and matching snapshots after suspension and cold restart. The temporary Sprite has been removed. Judge access remains pending. See the [remediation report](REMEDIATION-REPORT.md), [test results](TEST-REPORT.md) and [live gates](LIVE-VALIDATION-CHECKLIST.md).
+Return Rescue is a personal agent that organizes holiday purchases, matches evidence to store policies and prioritizes the next action. It leaves the deadline open until it can verify the delivery date. When proof arrives, it updates the plan and keeps the earlier decision available for comparison.
 
-![Dashboard with two upcoming deadlines](docs/overview.png)
+[Watch the 75-second recording (MP4)](docs/demo/return-rescue.mp4) · [See the verified results](docs/LIVE-RESULTS.md) · [Follow the evidence](docs/SHOWCASE.md) · [Run the local demo](#run-locally)
+
+![Private Sprite dashboard with a Box snapshot, six fictional purchases and two approaching deadlines](docs/promo/box-initial.png)
+
+## What happened on the Sprite
+
+On December 30, 2026, a private Fly Sprite read 15 fictional documents through the **official Box connector**. We fixed the review date at December 26 so the holiday deadlines are reproducible.
+
+| Order HS-1042 · Ceramic Mug Set | First scan | After one new document |
+| --- | --- | --- |
+| Documents in Box | 15 | 16 |
+| Verified delivery | Unknown | December 22, 2026 |
+| Decision | MISSING_PROOF | READY |
+| Estimated return deadline | Unknown | January 5, 2027 |
+| Further changes on an identical scan | 0 | 0 |
+
+The operator added [proof.txt](fixtures/proof.txt) to the same Box folder. The agent verified the merchant and order against the [receipt](fixtures/HS-1042.txt) and applied the [14-day policy](fixtures/hearth-14.txt). It changed **one of six cases**. The camera stayed under review because two policies disagreed. Each decision links to versioned evidence, a source excerpt and a file hash.
+
+We removed the Sprite’s access to Box and compared the saved review before suspension, after resuming and after a cold restart. The SHA-256 matched on all three checks, including the 16 evidence responses and six case histories. [Inspect the lifecycle log](docs/demo/lifecycle.jsonl).
+
+A dedicated Box account held only fictional data. Box required read and write permission for downloads. The agent used GET requests restricted to approved folder and file paths. A person uploaded the fixtures separately. The agent never returns a purchase, messages a store or moves money.
+
+Fly’s partial usage report recorded 22.86 CPU seconds and 0.0356 GiB-hours of memory. We deleted the sole Sprite after recording and verified that no Sprite retained connector access. The [presentation](docs/index.html) lets you compare the two real captures offline. Download the repository and open `docs/index.html` in a browser. The recording and presentation do not contact Box.
 
 ## Run locally
 
-Use Python 3.11 or newer. Tested on Windows with Python 3.12.10. No paid APIs, database server, frontend build or JavaScript runtime are required to run the product.
+The replay uses bundled fixtures and a separate SQLite database. It requires no Fly or Box account. Use Python 3.11 or newer. Tested on Windows with Python 3.12.10. No paid APIs, database server, frontend build or JavaScript runtime are required to run the product.
 
 From the repository root in PowerShell,
 
@@ -27,7 +49,7 @@ python3 -m venv .venv
 .venv/bin/python -m rescue
 ```
 
-Open [the dashboard](http://127.0.0.1:8080/). Use `--port 8090` if needed. Stop with Ctrl+C. First launch imports 15 documents. A later launch reads the saved state. Select **Add evidence → Import and reassess** to include the staged sixteenth document. **Manage evidence → Replay without proof** removes it from the active set while retaining history.
+After startup, open `http://127.0.0.1:8080/` in your browser. Use `--port 8090` if needed. Stop with Ctrl+C. First launch imports 15 documents. A later launch reads the saved state. Select **Add evidence → Import and reassess** to include the staged sixteenth document. **Manage evidence → Replay without proof** removes it from the active set while retaining history.
 
 [One-minute case study](docs/SHOWCASE.md) · [Demo script](docs/DEMO.md) · [Private deployment and Box checks](docs/SPRITE.md) · [Results and limitations](TEST-REPORT.md) · [Mobile preview](docs/mobile.png) · [Reassessment](docs/reassessed.png)
 
@@ -46,6 +68,8 @@ python -m rescue serve --port 8090
 The fixed review date defaults to December 26, 2026 so judges can reproduce a holiday timeline. Set `--as-of YYYY-MM-DD` during each scan to advance it. Only explicit scans and the two local demo actions run the agent. No scheduled polling, external callbacks or keepalives. Event timestamps use actual UTC. A saved review keeps its date until the next scan.
 
 ## How the agent works
+
+The agent processes structured text and text-bearing PDFs. It does not perform OCR or infer policies from arbitrary prose. Collection is operator-triggered. The source relists the folder and retrieves the approved files on each scan. Extraction and database updates are incremental.
 
 1. A source in [sources.py](rescue/sources.py) yields bounded bytes and stable names. Local fixtures and Box use different databases. The local scenario reserves `fixtures/proof.txt` for the second scan.
 2. [store.py](rescue/store.py) identifies changes by filename and SHA-256. It skips unchanged files, restores matching archived versions, and retains the original bytes of each distinct version. SQLite uses WAL, foreign keys and a single immediate transaction per snapshot. Read requests open their own read-only transaction.
@@ -93,8 +117,17 @@ python -m tests.browser
 
 Build a reproducible release in a Git checkout with `python scripts/bundle.py`. Use only the two archives under data/release with their matching SHA256SUMS.txt. The source ZIP can run without Git. To rebuild at the same commit use the Git checkout.
 
+All 48 local tests passed on Windows. These include simulated gateway responses. The separate [private run](docs/LIVE-RESULTS.md) used real Box documents on Linux. The full suite was not repeated there.
+
 The [live checks](tests/live.py) are opt-in and excluded from discovery. See the deployment guide before running them.
+
+## Verification history
+
+The [remediation report](REMEDIATION-REPORT.md), [findings](FINDINGS-RESOLUTION.json) and [local test report](TEST-REPORT.md) describe the pre-deployment candidate. The [December 30 session](docs/LIVE-RESULTS.md) records subsequent live results and remaining limits. The [checklist](LIVE-VALIDATION-CHECKLIST.md) is a reusable worksheet.
 
 ## License
 
 [MIT](LICENSE) for project code and original artwork. The small vendored [Lucide subset](web/lucide-LICENSE.txt) uses lucide-static 1.96.0. [DM Sans](web/dm-sans-LICENSE.txt) and [Manrope](web/manrope-LICENSE.txt) are bundled under the SIL Open Font License from Fontsource Variable 6.0.0. No third-party assets load at runtime from the network.
+
+
+Runtime dependencies are installed separately. Waitress 3.0.2 uses ZPL 2.1. The pypdfium2 5.16.1 distribution lists BSD-3-Clause, Apache-2.0 and dependency-specific licenses. Their binaries are not included. See the [presentation credits](docs/demo/credits.txt) for bundled artwork, icons and font notices.

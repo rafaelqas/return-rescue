@@ -4,6 +4,8 @@
 
 ![Initial review on the private Sprite showing the Box snapshot, six purchases and two deadlines](promo/box-initial.png)
 
+[Watch the edited recording](demo/return-rescue.mp4) · [English subtitles](demo/en.vtt) · [Brazilian Portuguese subtitles](demo/pt-BR.vtt)
+
 ## A delivery record changes the plan
 
 | Observed in the live application | First scan | After adding proof.txt |
@@ -34,11 +36,17 @@ After the second scan we removed the Sprite's access to the connector. The servi
 | 03:31:00–01 | Running after cold restart, same snapshot |
 | 03:32:00 | Temporary Sprite deletion confirmed |
 
-All three SHA-256 values matched.
+All three SHA-256 values matched. The [recorded state transitions](demo/lifecycle.jsonl) include UTC timestamps and the full digest.
 
 ```text
 1f320922952266518942bb0bdfa0f95f46edbe8fe8c09d1695b9c5a2e1a0cf98
 ```
+
+## Resource use and shutdown
+
+The Sprite was created without starting. We verified private administrator access and a US$0.30 monthly operating limit before launch. The [limit](https://docs.fly.io/sprites/api/2026-12-01/sprites/get-a-sprite) excludes storage at rest. Enforcement is periodic.
+
+For the 03:24:03–03:32:01 UTC window, Fly reported 22.864889 seconds of CPU and 137,707,360,256 byte-seconds of memory (0.035625 GiB-hours). [Fly marked this interval partial](https://docs.fly.io/flyctl/cmd/fly_sprites_usage). These are observed resource quantities, not a final invoice. The temporary Sprite and disk were removed after evidence capture.
 
 ## Scope and limits
 
