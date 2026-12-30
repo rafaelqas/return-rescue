@@ -1,71 +1,61 @@
 WEBVTT
 
-1
-00:00:00.000 --> 00:00:04.000
-Quando termina o prazo para devolver um
-presente de Natal?
+00:00:00.120 --> 00:00:03.000
+Até quando posso devolver estas canecas?
 
-2
-00:00:04.000 --> 00:00:10.000
-Em um Sprite privado da Fly, o agente leu 15
-documentos fictícios pelo conector oficial
-da Box.
+00:00:03.090 --> 00:00:06.000
+Dê ao Return Rescue um comprovante de entrega
 
-3
-00:00:10.000 --> 00:00:15.000
-O prazo do fone termina amanhã. A mochila
-tem um dia a mais.
+00:00:06.070 --> 00:00:07.990
+e veja como ele calcula o prazo.
 
-4
-00:00:15.000 --> 00:00:22.000
-Duas políticas se aplicam à câmera. Uma dá
-14 dias e a outra, 30. O agente pede uma
-revisão.
+00:00:08.130 --> 00:00:09.650
+Nesta demonstração local,
 
-5
-00:00:22.000 --> 00:00:28.000
-As canecas têm recibo. A loja conta 14 dias
-a partir da entrega. Quando chegaram?
+00:00:09.650 --> 00:00:12.290
+tenho um recibo de 19 de dezembro.
 
-6
-00:00:28.000 --> 00:00:34.000
-O PDF confirma a compra em 19 de dezembro.
-Ele não informa quando houve a entrega.
+00:00:12.450 --> 00:00:16.830
+Mas a loja dá 14 dias a partir da entrega.
 
-7
-00:00:34.000 --> 00:00:41.000
-Adicionei proof.txt à mesma pasta. A loja e
-o pedido conferem. As canecas chegaram em 22
-de dezembro.
+00:00:16.950 --> 00:00:19.570
+Por isso, o prazo fica em branco.
 
-8
-00:00:41.000 --> 00:00:48.000
-O agente soma 14 dias a 22 de dezembro. A
-documentação está completa e o prazo termina
-em 5 de janeiro.
+00:00:19.920 --> 00:00:23.500
+Vamos incluir o comprovante e conferir de novo.
 
-9
-00:00:48.000 --> 00:00:53.000
-O histórico identifica o documento que mudou
-o caso de Missing proof para Ready.
+00:00:23.810 --> 00:00:26.700
+As canecas chegaram em 22 de dezembro.
 
-10
-00:00:53.000 --> 00:00:59.000
-Só as canecas mudaram. Repetir cada coleta
-não gerou novas alterações.
+00:00:26.800 --> 00:00:30.250
+Tenho até 5 de janeiro.
 
-11
-00:00:59.000 --> 00:01:07.000
-Já sem acesso à Box, o Sprite preservou a
-análise após a suspensão e também após a
-reinicialização a frio.
+00:00:30.690 --> 00:00:32.570
+Só um caso mudou.
 
-12
-00:01:07.000 --> 00:01:11.000
-Cada prazo tem uma fonte. A loja decide se
-aceita a devolução.
+00:00:32.650 --> 00:00:35.880
+Posso abrir o arquivo que mudou a decisão.
 
-13
-00:01:11.000 --> 00:01:15.000
-Você decide o que devolver. O agente
-organiza os comprovantes.
+00:00:36.000 --> 00:00:39.620
+Logo abaixo, está a decisão original.
+
+00:00:39.930 --> 00:00:43.530
+Estes são os resultados reais de um Fly Sprite privado
+
+00:00:43.590 --> 00:00:45.990
+com o conector oficial da Box.
+
+00:00:46.050 --> 00:00:48.460
+Os 15 documentos fictícios passaram a 16.
+
+00:00:48.460 --> 00:00:50.380
+A nova leitura não alterou nada.
+
+00:00:50.500 --> 00:00:53.430
+A análise salva permaneceu igual após a suspensão
+
+00:00:53.480 --> 00:00:55.770
+e também após a reinicialização a frio.
+
+00:00:55.890 --> 00:00:58.650
+Depois, excluímos o Sprite.

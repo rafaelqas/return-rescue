@@ -1,3 +1,8 @@
+Return Rescue | 59-second walkthrough
+Screen recording of the local demo and the archived evidence viewer.
+Original Box captures and session log from December 30, 2026.
+English narration generated with OpenAI Sound.
+
 MIT License
 
 Copyright (c) 2026 Return Rescue contributors

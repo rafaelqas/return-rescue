@@ -40,6 +40,7 @@ details{padding:15px 0;border-top:1px solid #cadad1}summary{font-weight:700;curs
 code{overflow-wrap:anywhere;font-size:14px}
 footer{padding:18px 0;border-top:1px solid #cadad1;font-size:14px}
 @media(max-width:840px){.hero,.comparison{grid-template-columns:1fr;gap:24px;margin-top:24px}.comparison{margin-bottom:28px}header{padding-bottom:30px}.panel{padding:14px}.crop{max-height:65vw}label{font-size:15px;padding:9px}nav{gap:4px}body{font-size:16px}}
+video::cue{font-family:system-ui,sans-serif;font-size:78%;color:white;background:rgba(5,42,39,.9)}
 </style>
 <header><div class="wrap">
 <nav><b>Return Rescue</b><span>Fly.io Hack-mas 2026</span></nav>
@@ -47,12 +48,12 @@ footer{padding:18px 0;border-top:1px solid #cadad1;font-size:14px}
 <div><div class="kicker">Santa’s Reverse Logistics</div>
 <h1>When are the mugs due back?</h1>
 <p>The receipt says December 19. The store gives you 14 days from delivery. Watch one file change the answer.</p>
-<small>Recorded on a private Fly Sprite with the official Box connector. All documents are fictional.</small></div>
-<figure><video controls playsinline preload="metadata" poster="promo/share.png" aria-label="Return Rescue recorded demonstration">
-<source src="demo/return-rescue.mp4" type="video/mp4">
-<track kind="subtitles" src="demo/en.vtt" srclang="en" label="English">
-<track kind="subtitles" src="demo/pt-BR.vtt" srclang="pt-BR" label="Português (Brasil)">
-</video><figcaption>75 seconds · Silent, with English text and EN / PT-BR subtitles · <a href="demo/return-rescue.mp4" download>Download video</a></figcaption></figure>
+<small>Watch a local replay, then compare the saved results from the private Fly Sprite and official Box connector. All documents are fictional.</small></div>
+<figure><video controls playsinline preload="metadata" poster="demo/cover.jpg" aria-label="Return Rescue local replay and archived Sprite results">
+<source src="demo/return-rescue.mp4?v=2" type="video/mp4">
+<track kind="subtitles" src="demo/en.vtt?v=2" srclang="en" label="English" default>
+<track kind="subtitles" src="demo/pt-BR.vtt?v=2" srclang="pt-BR" label="Português (Brasil)">
+</video><figcaption>59 seconds · English narration · EN / PT-BR captions · <a href="demo/return-rescue.mp4?v=2" download>Download video</a></figcaption></figure>
 </div></div></header>
 <main class="wrap">
 <section class="comparison"><div>
@@ -75,11 +76,12 @@ footer{padding:18px 0;border-top:1px solid #cadad1;font-size:14px}
 <p><code>1f320922952266518942bb0bdfa0f95f46edbe8fe8c09d1695b9c5a2e1a0cf98</code></p>
 <a href="demo/lifecycle.jsonl" download>Download the session log</a></details>
 <details><summary>Read the video transcript</summary>
-<p>When does the return window close for a Christmas gift? On a private Fly Sprite, the agent read 15 fictional documents through the official Box connector. The headphones are due tomorrow. The daypack has one more day.</p>
-<p>Two policies cover the camera. One gives 14 days, the other 30. The agent asks for a review. These mugs have a receipt. The store starts counting 14 days from delivery. When did they arrive? The order PDF confirms December 19 as the purchase date. It says nothing about delivery.</p>
-<p>I added proof.txt to the same folder. The merchant and order match. The mugs arrived on December 22. The agent adds 14 days to December 22. The evidence is complete and the return deadline is January 5. The history shows exactly which document moved the case from Missing proof to Ready.</p>
-<p>Only the mugs changed. Repeating each scan produced zero further changes. With Box access removed from the Sprite, the saved review matched after suspension and again after a cold restart. Every deadline has a source. The store decides whether to accept the return.</p>
-<p>You decide what to return. The agent keeps the evidence together.</p>
+<p>How long do I have to return these mugs? Give Return Rescue one delivery record, and watch it work out the deadline.</p>
+<p>In this local replay, I’ve got a receipt from December 19th. But the store gives me 14 days from delivery. So the deadline stays blank.</p>
+<p>Let’s add the missing proof and check again. The mugs arrived on December 22nd. That gives me until January 5th.</p>
+<p>Only one case changed. I can open the exact file that changed it. And here’s the original decision, right below it.</p>
+<p>These are the actual results from a private Fly Sprite, using the official Box connector. Fifteen fictional documents became sixteen. A repeat scan changed nothing.</p>
+<p>The saved review matched after suspension, and again after a cold restart. We then deleted the Sprite.</p>
 </details>
 <details><summary>How was the session isolated?</summary>
 <p>Only a dedicated fictional Box account was used. Box required read and write scope. The agent issued GET requests to approved paths only. Each file was checked against a reviewed SHA-256. The service was private and read-only.</p>

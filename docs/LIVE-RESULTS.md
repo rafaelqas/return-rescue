@@ -4,7 +4,7 @@
 
 ![Initial review on the private Sprite showing the Box snapshot, six purchases and two deadlines](promo/box-initial.png)
 
-[Watch the edited recording](demo/return-rescue.mp4) · [English subtitles](demo/en.vtt) · [Brazilian Portuguese subtitles](demo/pt-BR.vtt)
+[Watch the narrated walkthrough](demo/return-rescue.mp4) · [English subtitles](demo/en.vtt) · [Brazilian Portuguese subtitles](demo/pt-BR.vtt)
 
 ## A delivery record changes the plan
 
@@ -54,7 +54,7 @@ For the 03:24:03–03:32:01 UTC window, Fly reported 22.864889 seconds of CPU an
 - The Sprite ran Linux with Python 3.14.8, 1 vCPU, 2 GiB and a 15-second idle setting. The full local test suite was not repeated on Linux. The real scans included a PDF.
 - The official Box grant required read and write scope on a dedicated fictional account. The agent used GET only. The gateway policy required the Sprite name prefix, a matching label and exact paths for folder listing and approved downloads. No credentials were placed in application code.
 - The UI was captured through an authenticated local tunnel. The service was private throughout. Health responded and a write request returned 405. Public ingress, edge Host forwarding, natural idle timing and individual 202/302 response branches were not independently verified in this session.
-- The video is an edited walkthrough of the private session with real application screenshots, verified file contents and formatted scan and lifecycle records. It contains no account screens. The temporary Sprite is gone. The Box grant remains with zero authorized Sprites.
+- The 59-second video opens with a local replay. At 00:40 it switches to archived screenshots and results from the December 30 private session, including a summary of the lifecycle log. It contains no account screens. The temporary Sprite is gone. The Box grant remains with zero authorized Sprites.
 - Judge access and submission are separate decisions. This report does not establish acceptance of a recording in the demo field.
 
 See the [runbook](SPRITE.md) and [original local test report](../TEST-REPORT.md) for separate reproduction and local checks.

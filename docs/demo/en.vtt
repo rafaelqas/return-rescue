@@ -1,73 +1,61 @@
 WEBVTT
 
-1
-00:00:00.000 --> 00:00:04.000
-When does the return window close for a
-Christmas gift?
+00:00:00.120 --> 00:00:03.000
+How long do I have to return these mugs?
 
-2
-00:00:04.000 --> 00:00:10.000
-On a private Fly Sprite, the agent read 15
-fictional documents through the official Box
-connector.
+00:00:03.090 --> 00:00:06.000
+Give Return Rescue one delivery record,
 
-3
-00:00:10.000 --> 00:00:15.000
-The headphones are due tomorrow. The daypack
-has one more day.
+00:00:06.070 --> 00:00:07.990
+and watch it work out the deadline.
 
-4
-00:00:15.000 --> 00:00:22.000
-Two policies cover the camera. One gives 14
-days, the other 30. The agent asks for a
-review.
+00:00:08.130 --> 00:00:09.650
+In this local replay,
 
-5
-00:00:22.000 --> 00:00:28.000
-These mugs have a receipt. The store starts
-counting 14 days from delivery. When did
-they arrive?
+00:00:09.650 --> 00:00:12.290
+I’ve got a receipt from December 19th.
 
-6
-00:00:28.000 --> 00:00:34.000
-The order PDF confirms December 19 as the
-purchase date. It says nothing about
-delivery.
+00:00:12.450 --> 00:00:16.830
+But the store gives me 14 days from delivery.
 
-7
-00:00:34.000 --> 00:00:41.000
-I added proof.txt to the same folder. The
-merchant and order match. The mugs arrived
-on December 22.
+00:00:16.950 --> 00:00:19.570
+So the deadline stays blank.
 
-8
-00:00:41.000 --> 00:00:48.000
-The agent adds 14 days to December 22. The
-evidence is complete and the return deadline
-is January 5.
+00:00:19.920 --> 00:00:23.500
+Let’s add the missing proof and check again.
 
-9
-00:00:48.000 --> 00:00:53.000
-The history shows exactly which document
-moved the case from Missing proof to Ready.
+00:00:23.810 --> 00:00:26.700
+The mugs arrived on December 22nd.
 
-10
-00:00:53.000 --> 00:00:59.000
-Only the mugs changed. Repeating each scan
-produced zero further changes.
+00:00:26.800 --> 00:00:30.250
+That gives me until January 5th.
 
-11
-00:00:59.000 --> 00:01:07.000
-With Box access removed from the Sprite, the
-saved review matched after suspension and
-again after a cold restart.
+00:00:30.690 --> 00:00:32.570
+Only one case changed.
 
-12
-00:01:07.000 --> 00:01:11.000
-Every deadline has a source. The store
-decides whether to accept the return.
+00:00:32.650 --> 00:00:35.880
+I can open the exact file that changed it.
 
-13
-00:01:11.000 --> 00:01:15.000
-You decide what to return. The agent keeps
-the evidence together.
+00:00:36.000 --> 00:00:39.620
+And here’s the original decision, right below it.
+
+00:00:39.930 --> 00:00:43.530
+These are the actual results from a private Fly Sprite,
+
+00:00:43.590 --> 00:00:45.990
+using the official Box connector.
+
+00:00:46.050 --> 00:00:48.460
+Fifteen fictional documents became sixteen.
+
+00:00:48.460 --> 00:00:50.380
+A repeat scan changed nothing.
+
+00:00:50.500 --> 00:00:53.430
+The saved review matched after suspension,
+
+00:00:53.480 --> 00:00:55.770
+and again after a cold restart.
+
+00:00:55.890 --> 00:00:58.650
+We then deleted the Sprite.

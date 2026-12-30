@@ -5,7 +5,7 @@ A receipt says December 19. The store gives you 14 days from delivery. When shou
 
 Return Rescue is a personal agent that organizes holiday purchases, matches evidence to store policies and prioritizes the next action. It leaves the deadline open until it can verify the delivery date. When proof arrives, it updates the plan and keeps the earlier decision available for comparison.
 
-[Watch the 75-second recording (MP4)](docs/demo/return-rescue.mp4) · [See the verified results](docs/LIVE-RESULTS.md) · [Follow the evidence](docs/SHOWCASE.md) · [Run the local demo](#run-locally)
+[Watch the 59-second local replay and archived Sprite results (MP4)](docs/demo/return-rescue.mp4) · [See the verified results](docs/LIVE-RESULTS.md) · [Follow the evidence](docs/SHOWCASE.md) · [Run the local demo](#run-locally)
 
 ![Private Sprite dashboard with a Box snapshot, six fictional purchases and two approaching deadlines](docs/promo/box-initial.png)
 
